@@ -1,0 +1,458 @@
+.header-container_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: var(--card-background);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.logo-container_header img {
+  width: 100px;
+  height: auto;
+  /* Giữ đúng tỷ lệ ảnh */
+  display: block;
+  /* Tránh khoảng trống thừa dưới ảnh */
+}
+
+.right_header-container_header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  /* Tạo khoảng cách đồng đều giữa các icon */
+}
+
+.search-container_header {
+  padding: 5px 0px 5px 10px;
+  display: flex;
+  height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  width: 300px;
+  max-width: 450px;
+  border-radius: 8px;
+  background-color: #d6e4fa;
+}
+
+.search-container_header_input {
+  outline: none;
+  caret-color: #718EBF;
+  background-color: #d6e4fa;
+  width: 85%;
+  padding: 5px;
+  color: #718EBF;
+  border: none;
+  border-radius: 4px;
+}
+
+.search-container_header_input::placeholder {
+  color: #718EBF;
+}
+
+.notification-container_header {
+  position: relative;
+  cursor: pointer;
+}
+
+.settings-container_header {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #d6e4fa;
+  margin-right: 40px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+
+.settings-container_header:hover {
+  background-color: #b8d2f6;
+}
+
+.settings-icon {
+  font-size: 24px;
+  color: #718EBF
+}
+
+.avatar-container_header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #d6e4fa;
+  cursor: pointer;
+}
+
+.avatar-image {
+  height: 60px;
+  width: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.login_button-container_header .login_button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 20px;
+  background-color: var(--primary-color);
+  color: white;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.login_button-container_header .login_button:hover {
+  background-color: var(--primary-color-hover);
+}
+
+.user-container_header {
+  position: relative;
+  display: inline-block;
+}
+
+.avatar-container_header {
+  cursor: pointer;
+  position: relative;
+}
+
+.avatar-image {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.dropdown-menu_header {
+  position: absolute;
+  bottom: -45px;
+  right: 0;
+  background-color: white;
+  color: #333333;
+  /* Thêm màu chữ rõ */
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 999;
+  min-width: 160px;
+}
+
+.dropdown-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f0f0;
+}
+
+@media (max-width: 768px) {
+  .logo-container_header {
+    display: none;
+  }
+
+  .right_header-container_header {
+    margin-left: 10%;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+
+  .settings-container_header,
+  .notification-container_header,
+  .avatar-container_header,
+  .login_button-container_header {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+  }
+
+  .notification-icon,
+  .settings-icon {
+    font-size: 20px;
+  }
+
+  .search-container_header {
+    height: 30px !important;
+  }
+
+  .search-container_header_input {
+    width: 70%;
+    font-size: 14px;
+    height: 30px !important;
+  }
+
+  .login_button {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+
+  .avatar-image {
+    height: 40px;
+    width: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .right_header-container_header {
+    /* Giảm khoảng trống ở lề trái */
+    margin-left: 5%;
+    /* Giảm khoảng cách giữa các cụm icon */
+    gap: 5px;
+  }
+
+
+  .search-container_header_input {
+    /* Ẩn chữ placeholder để tiết kiệm không gian */
+    /* Người dùng vẫn có thể gõ chữ bình thường */
+    font-size: 14px;
+  }
+
+  /* Thu nhỏ các icon và giảm khoảng cách */
+  .settings-container_header,
+  .notification-container_header,
+  .avatar-container_header,
+  .login_button-container_header {
+    width: 36px;
+    height: 36px;
+    margin-right: 5px;
+  }
+
+  .notification-icon,
+  .settings-icon {
+    font-size: 18px;
+    /* Giảm kích thước icon bên trong */
+  }
+
+  .avatar-image {
+    width: 36px;
+    height: 36px;
+  }
+
+}
+
+
+.user-profile-wrapper {
+  position: relative;
+  /* Quan trọng để định vị menu */
+}
+
+.user-avatar-header {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-color);
+  transition: border-color 0.3s ease;
+}
+
+.user-avatar-header:hover {
+  border-color: var(--primary-color);
+}
+
+
+/* Kiểu cho menu Đăng xuất */
+.logout-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  /* Cách avatar 10px về phía dưới */
+  right: 0;
+  /* Căn phải với avatar */
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  min-width: 150px;
+  /* Chiều rộng tối thiểu cho menu */
+  z-index: 1001;
+  /* Đảm bảo menu nằm trên các phần tử khác */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Khoảng cách giữa các mục menu */
+}
+
+.logout-button-in-menu {
+  width: 100%;
+  /* Nút đăng xuất full width trong menu */
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  background-color: #dc3545;
+  /* Màu đỏ cho Đăng xuất */
+  color: white;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+}
+
+.logout-button-in-menu:hover {
+  background-color: #c82333;
+}
+
+/* Tùy chọn: Kiểu cho tên người dùng trong menu */
+.menu-user-name {
+  padding: 5px 10px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  white-space: nowrap;
+  /* Ngăn không cho tên bị xuống dòng */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tùy chọn: Đường phân cách trong menu */
+.menu-separator {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 5px 0;
+}
+
+/* Nếu bạn vẫn có nút Đăng nhập ban đầu, đảm bảo nó không bị ảnh hưởng */
+.login_button-container_header .login_button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.login_button-container_header .login_button:hover {
+  background-color: #0056b3;
+}
+
+.user-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  /* Vị trí dưới avatar, có khoảng cách */
+  right: 0;
+  background-color: var(--card-background);
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+  width: 220px;
+  /* Tăng chiều rộng menu */
+  z-index: 10000;
+  border: 1px solid var(--border-color);
+  opacity: 0;
+  transform: translateY(10px);
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.user-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.user-menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  background-color: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  color: var(--text-color);
+  transition: background-color 0.2s ease;
+}
+
+.user-menu-item:hover {
+  background-color: var(--hover-background);
+}
+
+.user-menu-icon {
+  margin-right: 12px;
+  width: 20px;
+  text-align: center;
+  color: var(--secondary-text-color);
+}
+
+.theme-toggle-button {
+  background: none;
+  border: none;
+  color: var(--secondary-text-color);
+  /* Sử dụng CSS variable để đổi màu theo theme */
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 10px;
+  margin-right: 20px;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle-button:hover {
+  background-color: var(--border-color);
+  /* Sử dụng CSS variable */
+}
+
+@media (max-width: 768px) {
+  .header-container_header {
+    padding: 10px 15px;
+  }
+
+  .logo-container_header {
+    display: none;
+    /* Ẩn logo để tiết kiệm không gian */
+  }
+
+  .right_header-container_header {
+    width: 100%;
+    justify-content: flex-end;
+    /* Chỉ cần căn phải */
+  }
+
+  .user-avatar-header {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+/* Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+  .right_header-container_header {
+    gap: 10px;
+    /* Giảm khoảng cách giữa các icon */
+  }
+
+  .user-avatar-header {
+    width: 40px;
+    height: 40px;
+  }
+
+  .notification-icon {
+    font-size: 22px;
+  }
+
+  .user-menu {
+    width: 180px;
+    /* Thu nhỏ menu trên mobile */
+  }
+
+  .login_button-container_header .login_button {
+    padding: 6px 16px;
+    font-size: 0.9rem;
+  }
+}

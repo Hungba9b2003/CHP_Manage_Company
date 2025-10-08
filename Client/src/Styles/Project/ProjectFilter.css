@@ -1,0 +1,224 @@
+/* src/Styles/Project/ProjectFilter.css */
+
+.project-filter-standalone {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.filter-controls-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input-group {
+  display: flex;
+  flex-grow: 1;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  max-width: 400px;
+}
+
+
+.btn-search {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.btn-search:hover {
+  background-color: #0056b3;
+}
+
+.btn-toggle-filters {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.btn-toggle-filters:hover {
+  background-color: #5a6268;
+}
+
+/* --- Cập nhật quan trọng nhất ở đây --- */
+.advanced-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  margin-top: 10px;
+  align-items: flex-end; /* Căn chỉnh các mục ở dưới cùng */
+  justify-content: flex-start;
+}
+
+.filter-group { /* Áp dụng cho sort-group và date-range-group */
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Cho phép các nhóm lọc giãn ra */
+  flex-shrink: 1; /* Cho phép co lại */
+}
+
+.sort-group {
+    flex-basis: 200px; /* Chiều rộng cơ bản cho nhóm sắp xếp */
+    min-width: 150px;
+}
+
+.filter-group label {
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+}
+
+.filter-group select,
+.filter-group input[type="date"] {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.date-range-group { /* Nhóm chứa cả "Từ ngày" và "Đến ngày" */
+    /* Nó vẫn là một filter-group, flex-direction: column được kế thừa */
+    /* Nhưng nội dung bên trong nó sẽ được điều khiển bởi date-inputs-wrapper */
+    flex-basis: 320px; /* Chiều rộng cơ bản cho cả 2 ô ngày */
+    min-width: 280px;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.date-inputs-wrapper { /* Đây là flex container mới để chứa 2 ô ngày trên 1 dòng */
+    display: flex;
+    flex-wrap: nowrap; /* Buộc 2 ô ngày luôn trên 1 hàng */
+    gap: 15px; /* Khoảng cách giữa "Từ ngày" và "Đến ngày" */
+    width: 100%; /* Đảm bảo nó chiếm toàn bộ chiều rộng của date-range-group */
+    align-items: flex-end; /* Căn chỉnh các input ngày xuống đáy */
+    height: 100%; /* Để nó có thể căn chỉnh flex-end tốt hơn */
+}
+
+.date-input-item { /* Áp dụng cho từng cặp label/input ngày */
+    display: flex;
+    flex-direction: column; /* Label trên, input dưới */
+    flex: 1; /* Cho phép từng cặp ngày co giãn */
+    min-width: 120px; /* Đảm bảo đủ rộng cho mỗi ô ngày */
+}
+
+.date-input-wrapper { /* Cái này bao bọc input và icon, vẫn như cũ */
+  position: relative;
+}
+
+.date-input-wrapper input {
+  padding-right: 30px;
+}
+
+.calendar-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  pointer-events: none;
+}
+
+.btn-apply-filters {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  align-self: flex-end; /* Căn chỉnh nút này theo đường đáy của các input */
+  margin-top: auto; /* Đẩy nút xuống nếu các mục khác cao hơn */
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-apply-filters:hover {
+  background-color: #218838;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .project-filter-standalone {
+    padding: 10px;
+  }
+  .filter-controls-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-input-group {
+    max-width: 100%;
+  }
+  .advanced-filters {
+    flex-direction: column; /* Trên màn hình nhỏ hơn thì lại xếp chồng */
+    align-items: stretch;
+    gap: 15px;
+  }
+  .filter-group,
+  .sort-group,
+  .date-range-group {
+      min-width: unset;
+      width: 100%;
+      flex-basis: auto;
+      flex-grow: 1;
+  }
+  .date-inputs-wrapper { /* Nhóm ngày trên màn hình nhỏ */
+    flex-direction: column; /* "Từ ngày" và "Đến ngày" cũng xếp chồng */
+    width: 100%;
+    gap: 10px;
+  }
+  .date-input-item {
+    min-width: unset;
+    width: 100%;
+  }
+  .btn-apply-filters {
+      align-self: stretch;
+      flex-basis: auto;
+  }
+}
+
+@media (min-width: 993px) and (max-width: 1300px) {
+    .advanced-filters {
+        gap: 15px;
+    }
+    .sort-group {
+        flex-basis: 180px;
+    }
+    .date-range-group {
+        flex-basis: 280px;
+    }
+    .date-input-item {
+        min-width: 100px;
+    }
+    .btn-apply-filters {
+        padding: 8px 15px;
+    }
+}

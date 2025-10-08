@@ -1,0 +1,712 @@
+/* Bảng danh sách Bộ phận */
+.department-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  margin-top: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.department-table th {
+  background-color: #6c8db4;
+  color: white;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.department-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  font-size: 16px;
+  color: #333;
+}
+
+.department-row:nth-child(even) {
+  background-color: #f7f9fc;
+}
+
+
+/* Hành động */
+.action-department-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-department-buttons button {
+  padding: 10px 16px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.view-department-btn {
+  background-color: #4a90e2;
+  color: white;
+}
+.view-department-btn:hover {
+  background-color: #357ABD;
+  transform: translateY(-1px);
+}
+
+.edit-department-btn {
+  background-color: #fff3cd;
+  color: #856404;
+}
+.edit-department-btn:hover {
+  background-color: #ffeeba;
+  transform: translateY(-1px);
+}
+
+.delete-department-btn {
+  background-color: #fdecea;
+  color: #c62828;
+  border: 1px solid #f5c6cb;
+}
+.delete-department-btn:hover {
+  background-color: #f8d7da;
+  transform: translateY(-1px);
+}
+.department-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e8e8e8;
+}
+/* Phần header + nút tạo */
+.department-actions {
+  padding: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn-create-department {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn-create-department:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+/* Modal */
+.modal-department-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-department-content {
+  position: relative;
+  background: white;
+  padding: 20px;
+  
+  width: 440px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-department-content h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #333;
+  text-align: center;
+}
+
+/* Inputs */
+.modal-department-content input,
+.modal-department-content textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.modal-department-content input:focus,
+.modal-department-content textarea:focus {
+  border-color: #007bff;
+}
+
+
+.modal-department-buttons button {
+  padding: 10px 16px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.modal-department-buttons button:first-child {
+  background-color: #ffcdd2; /* đỏ nhạt */
+    color: #c62828;
+}
+.modal-department-buttons button:first-child:hover {
+  background-color: #f8d7da; /* đỏ nhạt đậm hơn */
+  color: #c62828;
+}
+
+.modal-department-buttons button:last-child {
+  background-color: #e6f4ea;
+  color: #2e7d32;
+}
+
+.modal-department-buttons button:last-child:hover {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+}
+
+.btn-edit{
+   background-color: #fff9c4 !important; /* vàng nhạt */
+  color: #fbc02d !important;
+}
+
+.btn-edit:hover{
+  background-color: #fff59d !important; /* vàng nhạt đậm hơn */
+}
+
+/* Close button */
+.modal-department-buttons .modal-department-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #999;
+  cursor: pointer;
+}
+.modal-department-close:hover {
+  color: #333;
+}
+
+/* Thông báo */
+.error-department-msg {
+  color: #dc3545;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.success-department-msg {
+  color: #28a745;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .department-user-list{
+    font-size: 12px !important;
+  }
+  .form-group input, .form-group textarea {
+    font-size: 12px !important;
+  }
+  .user-card-avatar{
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .modal-department-form input {
+    font-size: 12px !important;
+  }
+  .modal-department-content{
+    width: 90%;
+    height: 90%;
+    font-size: 11px;
+    padding: 10px 5px !important;
+  }
+  .user-card-name {
+    font-size: 12px !important;
+  }
+  .modal-department-content h2 {
+    font-size: 18px;
+  }
+
+  .modal-department-content input,
+  .modal-department-content textarea {
+    font-size: 14px;
+  }
+
+  .modal-department-buttons button {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  
+}
+
+.modal-department-actions-create{
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-department-actions-create button[type="submit"] {
+  align-items: center;
+  margin-top: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  background-color: #e6f4ea;
+  color: #2e7d32;
+  transition: all 0.2s ease;
+}
+
+.modal-department-actions-create button[type="submit"]:hover {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+}
+
+
+.modal-department-content select {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+  outline: none;
+  appearance: none; /* ẩn mũi tên mặc định */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2210%22%20height%3D%225%22%20viewBox%3D%220%200%2010%205%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M0%200l5%205%205-5z%22%20fill%3D%22%23666%22/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 10px;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.modal-department-content select:focus {
+  border-color: #007bff;
+  
+}
+
+.history-department-btn {
+ background-color: #e6f4ea;
+  color: #2e7d32;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.history-department-btn:hover {
+  background-color: #c8e6c9;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(46, 125, 50, 0.2);
+}
+
+
+.modal-history-department-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-history-department-content {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 25px 30px;
+  max-width: 900px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.modal-history-department-content h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #333;
+  text-align: center;
+}
+
+.close-history-department-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background-color: #e74c3c;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 14px;
+}
+
+.close-history-department-modal:hover {
+  background-color: #c0392b;
+}
+
+.history-history-department-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #444;
+}
+
+.history-history-department-table th,
+.history-history-department-table td {
+  border: 1px solid #ddd;
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.history-history-department-table thead {
+  background-color: #f9fafb;
+}
+
+.history-history-department-table th {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+
+.modal-history-department-content p {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  margin-top: 30px;
+  font-size: 16px;
+}
+
+.btn-select-department-head {
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px 5px 8px;
+  border-radius: 30px;
+  color: #636364;
+  background-color: #FFF4DE;
+  transition: all 0.2s ease;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 50px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.btn-select-department-head:hover {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+}
+
+.btn-select-department-head.selected-user {
+  background-color: #e6f4ea;
+  color: #2e7d32;
+}
+.btn-select-department-head.selected-user:hover {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+}
+
+
+.btn-select-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  object-fit: cover;
+  margin-right: 8px;
+  border: 1px solid #ccc;
+  flex-shrink: 0;
+}
+
+.btn-select-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Trong Styles/Department/Department.css */
+
+.department-detail-two-columns {
+  display: flex;
+  gap: 30px; /* Khoảng cách giữa hai cột */
+  flex-wrap: wrap; /* Cho phép các cột xuống dòng trên màn hình nhỏ */
+  margin-top: 20px; /* Khoảng cách từ tiêu đề */
+}
+
+.column-info {
+  flex: 2; /* Cột thông tin chiếm 2 phần */
+  min-width: 300px; /* Chiều rộng tối thiểu để tránh bị ép quá nhỏ */
+}
+
+.column-users {
+  flex: 1; /* Cột nhân sự chiếm 1 phần */
+  min-width: 280px; /* Chiều rộng tối thiểu */
+  max-width: 400px; /* Giới hạn chiều rộng tối đa cho cột người dùng */
+  border-left: 1px solid #eee; /* Đường phân cách giữa 2 cột */
+  padding-left: 30px; /* Padding cho cột người dùng */
+}
+
+/* Điều chỉnh lại style cho các thẻ label, input, textarea nếu cần để phù hợp với bố cục 2 cột */
+.column-info label,
+.column-users label {
+  display: block; /* Đảm bảo label là block-level */
+  margin-bottom: 5px; /* Khoảng cách dưới label */
+  font-weight: bold;
+}
+
+.column-info input,
+.column-info textarea,
+.column-users .btn-select-department-head {
+  width: 100%; /* Đảm bảo các input/textarea/button chiếm hết chiều rộng cột */
+  padding: 8px;
+  margin-bottom: 15px; /* Khoảng cách dưới mỗi trường */
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.column-info p.text-display {
+    background-color: #f8f8f8;
+    padding: 8px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.department-user-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* Khoảng cách giữa các thẻ người dùng */
+  margin-top: 15px; /* Khoảng cách từ nút "Chọn nhân sự" */
+  max-height: 300px; /* Giới hạn chiều cao cho danh sách người dùng để có scroll */
+  overflow-y: auto; /* Thêm scroll khi quá dài */
+  padding-right: 10px; /* Thêm padding để không che scrollbar */
+}
+
+
+.modal-department-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding-top: 20px;
+    border-top: 1px solid #eee; /* Đường phân cách cho phần nút */
+}
+
+/* Điều chỉnh thêm cho btn-select-department-head nếu bị ảnh hưởng */
+.btn-select-department-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    height: auto;
+    min-height: 40px;
+    justify-content: flex-start;
+}
+.btn-select-department-head.selected-user {
+    background-color: #e6f7ff; /* Màu nền nhẹ hơn khi đã chọn */
+    border-color: #91d5ff; /* Viền xanh nhẹ */
+}
+.btn-select-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.btn-select-name {
+    font-weight: 500;
+}
+
+
+.department-user-list .user-search-card {
+  position: relative;
+  /* Đảm bảo nút xóa nằm đúng vị trí */
+}
+
+.department-user-list .user-search-card.marked-for-removal {
+  opacity: 0.6; /* Làm mờ để thể hiện đang chờ xóa */
+  text-decoration: line-through; /* Gạch ngang tên */
+  background-color: #ffe0e0; /* Nền đỏ nhạt để báo hiệu xóa */
+}
+
+.btn-remove-user {
+  position: absolute;
+  top: 8px; /* Điều chỉnh vị trí */
+  right: 8px; /* Điều chỉnh vị trí */
+  background: none;
+  border: none;
+  color: #dc3545; /* Màu đỏ cho biểu tượng thùng rác */
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  z-index: 10; /* Đảm bảo nút ở trên cùng */
+}
+
+.btn-remove-user:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+
+/* Container cho toàn bộ danh sách */
+.department-user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Khoảng cách giữa các thẻ */
+}
+
+/* Kiểu cho mỗi thẻ người dùng */
+.user-card-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+.user-card-item:hover {
+  border-color: #007bff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Avatar người dùng */
+.user-card-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+/* Khối thông tin */
+.user-card-info {
+  flex-grow: 1; /* Chiếm hết không gian còn lại */
+}
+
+.user-card-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: #343a40;
+}
+
+.user-card-username {
+  font-size: 14px;
+  color: #6c757d;
+  margin-bottom: 6px;
+}
+
+/* Thẻ vai trò (roles) */
+.user-card-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.role-tag {
+  background-color: #e0f0ff;
+  color: #007bff;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Nút hành động (xóa/hoàn tác) */
+.user-card-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.user-card-action-btn.btn-remove {
+  color: #6c757d;
+}
+
+.user-card-action-btn.btn-remove:hover {
+  background-color: #fdeeee;
+  color: #dc3545;
+}
+
+.user-card-action-btn.btn-revert {
+  color: #28a745;
+}
+
+.user-card-action-btn.btn-revert:hover {
+  background-color: #eaf6ec;
+}
+
+/* Kiểu cho thẻ được đánh dấu xóa */
+.user-card-item.marked-for-removal {
+  opacity: 0.6;
+  background-color: #fff8f8;
+  text-decoration: line-through;
+  border-style: dashed;
+}
+
+/* Thông báo khi danh sách rỗng */
+.empty-list-message {
+  padding: 20px;
+  text-align: center;
+  color: #6c757d;
+  background-color: #f8f9fa;
+  border: 1px dashed #ced4da;
+  border-radius: 8px;
+}
+.empty-list-message p {
+  margin: 0;
+  font-size: 16px;
+}

@@ -1,0 +1,123 @@
+/* Style cho container chính của tab */
+.project-personnel-tab {
+    padding: 20px;
+}
+
+/* Tận dụng style có sẵn và chỉ tinh chỉnh lại phần bảng */
+.personnel-table.permission-table {
+    margin-top: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden; /* Giữ bo góc cho bảng */
+}
+
+/* Style cho ô thông tin người dùng */
+.user-info-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar-in-table {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Style cho thẻ vai trò */
+.personnel-role-tag {
+    background-color: #eef2ff;
+    color: #4338ca;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Căn giữa và style cho cột hành động */
+.personnel-actions-cell {
+    text-align: center;
+}
+
+.personnel-action-button {
+    background: transparent;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    margin: 0 4px;
+    padding: 8px;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.personnel-action-button:hover {
+    background-color: #f3f4f6;
+    color: #1f2937;
+}
+
+.personnel-action-button.personnel-action-button--delete:hover {
+    background-color: #fee2e2;
+    color: #ef4444;
+}
+
+/* Thông báo khi bảng rỗng */
+.empty-message {
+    padding: 40px;
+    text-align: center;
+    color: #6b7280;
+    font-style: italic;
+}
+/* Container cho toàn bộ tab, thêm padding để không bị sát viền */
+.permission-container {
+    padding: 20px;
+}
+
+/* Ghi đè style của permission-table để có kích thước lớn hơn */
+.permission-table th,
+.permission-table td {
+    padding: 12px 15px; /* Tăng padding cho các ô */
+    font-size: 14px;   /* Kích thước chữ tiêu chuẩn */
+    vertical-align: middle;
+}
+
+.permission-table th {
+    font-size: 14px;
+}
+
+/* Style cho ô chứa avatar và tên nhân sự */
+.user-info-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.user-avatar-in-table {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+/* Style cho thẻ hiển thị vai trò */
+.role-tag {
+    background-color: #eef2ff;
+    color: #4338ca;
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Tăng kích thước nút hành động, tận dụng style đã có */
+.action-button-group .btn-view-detail,
+.action-button-group .btn-delete-role {
+    font-size: 20px;    /* Tăng cỡ chữ */
+    padding: 8px 16px;  /* Tăng padding cho nút to hơn */
+}

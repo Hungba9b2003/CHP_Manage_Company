@@ -1,0 +1,265 @@
+    .contract-table .action-buttons {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+        overflow-x: auto;
+
+    }
+
+    .action-buttons button {
+        font-size: 13px;
+        padding: 8px 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 80px;
+        max-width: 120px;
+        box-sizing: border-box;
+        transition: background-color 0.2s ease;
+    }
+
+    .contract-table .view-btn {
+        background-color: #4a90e2;
+        color: #fff;
+    }
+
+    .contract-table .view-btn:hover {
+        background-color: #3b7dc4;
+    }
+
+    .contract-table .history-btn {
+        background-color: #e6f4ea;
+        color: #2e7d32;
+    }
+
+    .contract-table .history-btn:hover {
+        background-color: #d4edda;
+    }
+
+    .contract-table .delete-btn {
+        background-color: #fdecea;
+        color: #c62828;
+    }
+
+    .contract-table .delete-btn:hover {
+        background-color: #f8d7da;
+    }
+
+    .contract-filter-section {
+  display: flex;
+  flex-wrap: nowrap; /* Đã thay đổi thành nowrap để các filter nằm trên một dòng */
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  align-items: flex-end; /* Căn chỉnh các phần tử ở cuối */
+  overflow-x: auto; /* Thêm scroll ngang nếu không đủ chỗ */
+  -webkit-overflow-scrolling: touch; /* Cải thiện cuộn trên iOS */
+}
+
+.contract-filter-section .filter-group {
+  flex-shrink: 0; /* Ngăn các filter bị co lại quá mức */
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.contract-filter-section .filter-group label {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+  white-space: nowrap; /* Đảm bảo nhãn không bị xuống dòng */
+}
+
+.contract-filter-section .filter-group select,
+.contract-filter-section .filter-group input[type="text"] {
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  font-size: 14px;
+  min-width: 150px; /* Đảm bảo độ rộng tối thiểu */
+}
+
+/* Styles cho nhóm nút Áp dụng/Hủy */
+.filter-actions-buttons {
+  display: flex;
+  gap: 10px; /* Khoảng cách giữa các nút */
+  margin-left: auto; /* Đẩy nhóm nút sang phải */
+  align-items: center; /* Căn giữa theo chiều dọc với các filter */
+}
+
+.btn-apply-filter,
+.btn-cancel-filter {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-apply-filter {
+  background-color: #007bff; /* Màu xanh dương */
+  color: white;
+}
+
+.btn-apply-filter:hover {
+  background-color: #0056b3;
+}
+
+.btn-cancel-filter {
+  background-color: #6c757d; /* Màu xám */
+  color: white;
+}
+
+.btn-cancel-filter:hover {
+  background-color: #5a6268;
+}
+
+
+/* Responsive adjustments for filter section */
+@media (max-width: 768px) {
+  .contract-filter-section {
+    flex-direction: column; /* Trên màn hình nhỏ, cho phép xuống dòng */
+    flex-wrap: wrap; /* Cho phép xuống dòng trên màn hình nhỏ */
+    align-items: stretch;
+    overflow-x: hidden; /* Ẩn scroll ngang trên màn hình nhỏ */
+  }
+  .contract-filter-section .filter-group {
+    width: 100%; /* Các filter chiếm toàn bộ chiều rộng trên màn hình nhỏ */
+  }
+  .filter-actions-buttons {
+    margin-top: 15px; /* Thêm khoảng cách trên mobile */
+    margin-left: 0; /* Bỏ margin auto trên mobile */
+    justify-content: flex-start; /* Căn trái các nút trên mobile */
+    width: 100%; /* Chiếm toàn bộ chiều rộng */
+  }
+}
+
+/* Đảm bảo các style chung cho bảng và nút vẫn được áp dụng */
+.permission-container.project-section .permission-table {
+  font-size: 12px;
+}
+
+.permission-container.project-section .permission-table th,
+.permission-container.project-section .permission-table td {
+  padding: 8px 12px;
+}
+
+.permission-container.project-section .action-button-group button {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.permission-container.project-section .employees-pagination button {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+
+/* --- General Styles for Filter Bar --- */
+.filter-bar {
+    display: flex;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    gap: 15px; /* Space between filter groups */
+}
+
+
+
+/* --- Styling for Action Buttons --- */
+.filter-actions-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-apply-filter,
+.btn-cancel-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Space between icon and text */
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, transform 0.1s ease;
+}
+
+.btn-apply-filter:active,
+.btn-cancel-filter:active {
+    transform: scale(0.98); /* Slight press effect */
+}
+
+/* Apply Filter Button (Blue) */
+.btn-apply-filter {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-apply-filter:hover {
+    background-color: #0056b3;
+}
+
+/* Cancel Filter Button (Grey) */
+.btn-cancel-filter {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-cancel-filter:hover {
+    background-color: #5a6268;
+}
+
+
+/* === DESKTOP STYLES (Screen width > 768px) === */
+@media (min-width: 769px) {
+    .filter-bar {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap; /* Allows filters to wrap to next line if not enough space */
+    }
+    
+    /* Push buttons to the far right on desktop */
+    .filter-actions-buttons {
+        margin-left: auto;
+    }
+}
+
+
+/* === MOBILE STYLES (Screen width <= 768px) === */
+@media (max-width: 768px) {
+    .filter-bar {
+        flex-direction: column; /* Stack all items vertically */
+        align-items: stretch; /* Make all items take full width */
+    }
+
+  
+
+    .filter-actions-buttons {
+        width: 100%;
+        margin-top: 10px; /* Add some space above the buttons */
+    }
+
+    /* Make both buttons share the available width */
+    .btn-apply-filter,
+    .btn-cancel-filter {
+        flex-grow: 1; 
+        width: 50%;
+    }
+}

@@ -1,0 +1,744 @@
+/* Thêm vào cuối file Header.css của bạn */
+
+/* --- CSS cho Dropdown Thông báo --- */
+
+/* Style cho icon chuông và badge */
+.notification-icon {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  width: 50px;
+  margin-right: 20px;
+  border-radius: 50%;
+  background-color: #d6e4fa;
+  color: #718EBF;
+  font-size: 26px;
+}
+
+.notification-icon:hover {
+  background-color: #e4e6eb;
+}
+
+.notification-icon-container {
+    display: flex;
+    align-items: center;
+    position: relative; /* Quan trọng để định vị badge và nút refresh */
+}
+
+.btn-refresh-unread {
+   position: absolute;
+    background: none;
+    border: none;
+    color: #718EBF; /* Màu xám nhạt */
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0;
+    margin-top: 25px;
+    margin-left: -10px;
+    transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.btn-refresh-unread:hover {
+    color: #007bff; /* Màu xanh dương khi hover */
+    transform: rotate(180deg); /* Hiệu ứng xoay khi hover */
+}
+
+.notification-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background-color: #e41e3f;
+  color: white;
+  border-radius: 999px;
+  /* Bo tròn theo nội dung */
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: bold;
+  border: 1px solid white;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+
+
+
+.notification-dropdown-header h5 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Tùy chỉnh mỗi mục trong dropdown */
+.notification-dropdown-item {
+  padding: 12px 16px !important;
+  white-space: normal !important;
+  /* Cho phép text xuống dòng */
+  border-bottom: 1px solid #adadad;
+}
+
+
+.notification-dropdown-item.unread {
+  background-color: #e7f3ff !important;
+}
+
+.notification-dropdown-item.unread:hover {
+  background-color: #d2dded !important;
+}
+
+.notification-dropdown-item .item-text {
+  font-size: 15px;
+  color: #050505;
+  margin: 0 0 4px 0;
+  font-weight: 500;
+}
+
+.notification-dropdown-item .item-time {
+  font-size: 13px;
+  color: #1877f2;
+  font-weight: bold;
+}
+
+.no-notification-text {
+  padding: 20px 16px;
+  text-align: center;
+  color: #65676b;
+}
+
+/* Link "Xem tất cả" */
+.view-all-link {
+  text-align: center !important;
+  font-weight: 500 !important;
+  color: #1877f2 !important;
+  padding: 10px 16px !important;
+}
+
+.view-all-link:hover {
+  background-color: #d2dded !important;
+}
+
+/* Tắt mũi tên mặc định của Dropdown.Toggle */
+#notification-dropdown::after {
+  display: none;
+}
+
+
+.notification-wrapper {
+  position: relative;
+  cursor: pointer;
+}
+
+.notification-dropdown-menu {
+  position: absolute;
+  top: 110%;
+  right: 10px;
+  background: white;
+  border: 1px solid #ccc;
+  min-width: 400px;
+  height: 60vh;
+  z-index: 1001 !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+
+.notification-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+.notification-dropdown-body {
+  min-height: 50px;
+  height: calc(60vh - 45px - 50px);
+  overflow-y: auto;
+}
+
+.notification-dropdown-body::-webkit-scrollbar {
+  width: 8px;
+  /* Chiều rộng thanh cuộn dọc */
+}
+
+.notification-dropdown-body::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  /* Màu thanh cuộn */
+  border-radius: 4px;
+  /* Bo tròn thanh cuộn */
+}
+
+.notification-dropdown-body::-webkit-scrollbar-track {
+  background: transparent;
+  /* Phần nền của scrollbar */
+}
+
+.notification-dropdown-item.unread {
+  font-weight: bold;
+  background: #f1f9ff;
+}
+
+.notification-icon {
+  position: relative;
+}
+
+.view-all-link {
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  border-top: 1px solid #ddd;
+}
+
+.notification-dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.notification-dropdown-item:hover {
+  background-color: #eeeeee;
+}
+
+.item-content {
+  flex-grow: 1;
+  margin-right: 8px;
+}
+
+.item-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+  /*   
+  max-width: 300px;                    */
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.item-time {
+  font-size: 12px;
+  color: #888;
+}
+
+.unread-dot {
+  width: 8px;
+  height: 8px;
+
+  background-color: #1877f2;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.unread-dot,
+.read-dot {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Main container for the notification table */
+.notification-table-container {
+  width: 90vw;
+  /* Chiếm 90% chiều rộng màn hình */
+  max-width: 1300px;
+  /* Không vượt quá 1300px trên màn lớn */
+  padding: 3vh 3vw;
+  background-color: #fff;
+  border-radius: 1.5vh;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  margin: 0 auto;
+  /* Căn giữa container */
+}
+
+/* Header section with title, search, and "Mark all as read" button */
+.notification-table-header {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.notification-table-header h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.search-and-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  /* Allow wrapping on smaller screens */
+  gap: 15px;
+  /* Space between search and button */
+}
+
+/* Search Box Styling */
+.search-box {
+  position: relative;
+  flex-grow: 1;
+  /* Allow search box to take available space */
+  max-width: 350px;
+  /* Limit search box width */
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 10px 10px 40px;
+  /* Left padding for icon */
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-input::placeholder {
+  color: #aaa;
+}
+
+.search-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+/* Mark All Read Button */
+.btn-mark-read {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+  /* Prevent text wrapping */
+}
+
+.btn-mark-read:hover {
+  background-color: #0056b3;
+}
+
+.btn-mark--read:active {
+  background-color: #004085;
+}
+
+/* Table Body */
+.notification-table-body {
+  margin-top: 20px;
+  overflow-x: auto;
+  /* Enable horizontal scrolling for small screens */
+}
+
+.notification-table {
+  width: 100%;
+  border-collapse: collapse;
+  /* Remove space between table cells */
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  /* Ensures rounded corners apply */
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.notification-table th,
+.notification-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.notification-table th {
+  background-color: #f8f9fa;
+  /* Light grey header background */
+  color: #555;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.notification-table td {
+  color: #444;
+  font-size: 0.95rem;
+}
+
+/* Row styling for unread notifications */
+.notification-table tbody tr.unread-row {
+  background-color: #e6f7ff;
+  /* Light blue for unread rows */
+  font-weight: 500;
+}
+
+.notification-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.notification-table tbody tr:hover {
+  background-color: #f0f8ff;
+  /* Lighter blue on hover for all rows */
+}
+
+/* Status dots */
+.status-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+
+.read-dot {
+  background-color: #cccccc;
+  /* Grey for read */
+}
+
+.notification-title-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Messages (loading, error, no data) */
+.loading-message,
+.error-message,
+.no-data-message {
+  text-align: center;
+  padding: 30px;
+  font-size: 1.1rem;
+  color: #777;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.error-message {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+
+/* Pagination */
+.notification-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 25px;
+  gap: 8px;
+}
+
+.btn-pagination {
+  background-color: #f0f2f5;
+  color: #555;
+  border: 1px solid #ddd;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  min-width: 40px;
+  /* Ensure consistent width */
+  transition: all 0.2s ease;
+}
+
+.btn-pagination:hover:not(:disabled) {
+  background-color: #e2e6ea;
+  border-color: #c9d2da;
+  color: #333;
+}
+
+.btn-pagination.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+  font-weight: bold;
+}
+
+.btn-pagination:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.highlighted-text {
+  background-color: #fff3cd;
+  /* Một màu vàng nhạt, bạn có thể đổi màu tùy thích */
+  color: #664d03;
+  /* Màu chữ đậm hơn để dễ đọc trên nền vàng */
+  padding: 1px 4px;
+  /* Thêm một chút đệm để highlight đẹp hơn */
+  border-radius: 4px;
+  /* Bo tròn nhẹ các góc */
+  font-weight: 500;
+  /* Có thể giữ hoặc bỏ nếu không muốn in đậm */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .notification-dropdown-menu {
+    min-width: 375px;
+    top: 60px;
+    height: 70vh;
+    right: -65px;
+  }
+  .notification-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  .filter-container {
+    display: flex; /* Bật Flexbox */
+    flex-wrap: wrap; /* Cho phép các item xuống dòng */
+    gap: 15px; /* Tạo khoảng cách giữa các item */
+    align-items: flex-end; /* Căn chỉnh các item theo đáy (tùy chọn) */
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column; /* Sắp xếp label và input theo chiều dọc */
+    flex-basis: 200px; /* Xác định chiều rộng ban đầu của mỗi nhóm */
+    flex-grow: 1; /* Cho phép mỗi nhóm co giãn để lấp đầy không gian */
+}
+
+.filter-group label {
+    margin-bottom: 5px;
+    white-space: nowrap; /* Ngăn label bị xuống dòng */
+}
+
+.filter-group input,
+.filter-group select,
+.date-picker-input {
+    width: 100%; /* Đảm bảo input và select chiếm toàn bộ chiều rộng của nhóm */
+    box-sizing: border-box; /* Giữ kích thước ban đầu */
+}
+
+/* Tùy chỉnh cho nhóm checkbox để nó vẫn căn giữa */
+.filter-group.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+}
+
+  .notification-dropdown-body {
+
+    height: 55vh;
+  }
+
+  .notification-table-container {
+    font-size: 12px !important;
+  }
+
+  .notification-table tbody tr td p {
+    font-size: 11px !important;
+  }
+
+  .btn-mark-read {
+    font-size: 12px !important;
+  }
+
+  .notification-table-container {
+    padding: 15px;
+  }
+
+  .notification-table-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .search-and-actions {
+    flex-direction: column;
+    /* Stack search and button vertically */
+    align-items: stretch;
+    /* Stretch items to full width */
+  }
+
+  .search-box {
+    max-width: 100%;
+    /* Full width on small screens */
+  }
+
+  .btn-mark-read {
+    width: 100%;
+  }
+
+  .notification-table th,
+  .notification-table td {
+    padding: 10px 12px !important;
+    font-size: 11px !important;
+  }
+  .item-text {
+    font-size: 11px !important;
+  }
+
+  .notification-table th:nth-child(2),
+  /* Title */
+  .notification-table td:nth-child(2) {
+    min-width: 150px;
+    /* Ensure title column has a minimum width */
+  }
+
+  .notification-table th:nth-child(3),
+  /* Content */
+  .notification-table td:nth-child(3) {
+    min-width: 50px !important;
+    /* Ensure content column has a minimum width */
+  }
+
+  .notification-pagination {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .btn-pagination {
+    padding: 6px 10px;
+    min-width: 35px;
+  }
+}
+
+.notification-table {
+  border-collapse: collapse;
+  /* Rất quan trọng để loại bỏ khoảng cách giữa các ô và làm cho viền liền mạch */
+  width: 100%;
+  /* Đảm bảo bảng chiếm toàn bộ chiều rộng có sẵn nếu muốn */
+  /* Optional: Thêm border cho toàn bộ bảng nếu bạn muốn có viền bao ngoài rõ ràng */
+  /* border: 1px solid #ccc; */
+}
+
+.large-checkbox {
+    /* Sử dụng scale để phóng to kích thước */
+    transform: scale(1.5); 
+    /* Có thể thêm margin để căn chỉnh lại vị trí cho đẹp mắt */
+    margin: 5px; 
+}
+.notification-table th,
+.notification-table td {
+  border: 1px solid #ccc;
+  /* Thêm viền 1px màu xám nhạt cho tất cả các ô */
+  padding: 12px;
+  /* Tùy chỉnh khoảng đệm bên trong các ô */
+  text-align: left;
+  /* Đặt lại căn chỉnh văn bản mặc định cho các ô td nếu cần */
+}
+
+/* Các styles khác của bạn */
+/* Ví dụ cho dấu chấm nếu bạn vẫn muốn căn giữa nó (có thể dùng text-align hoặc position absolute nếu không dùng flex) */
+.notification-table td:last-child {
+  /* Đây là cột chứa status-dot */
+  text-align: center;
+  /* Căn giữa nội dung của cột cuối cùng (chứa dấu chấm) */
+}
+
+.notification-icon.active-notification-icon svg {
+  color: #ffffff;
+}
+
+.notification-icon.active-notification-icon {
+  background-color: #007bff;
+  /* Màu nền sáng hơn khi có thông báo mới */
+}
+
+
+
+.item-text .user-name {
+  color: #0052cc;
+  font-weight: bold;
+}
+
+.item-text .project-link {
+  color: #00875a;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.item-text .project-link:hover {
+  text-decoration: underline;
+}
+
+.selected-users-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.selected-user-card {
+    display: flex;
+    align-items: center;
+    background-color: #e0e0e0;
+    border-radius: 16px;
+    padding: 4px 8px;
+    font-size: 14px;
+    color: #333;
+    transition: background-color 0.2s ease;
+}
+
+.selected-user-card:hover {
+    background-color: #d0d0d0;
+}
+
+.selected-user-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-right: 8px;
+    object-fit: cover;
+}
+
+.selected-user-name {
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+.selected-user-remove-btn {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+.selected-user-remove-btn:hover {
+    color: #000;
+}
+
+.no-user-selected {
+    color: #888;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.form-group-grid .grid-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group-grid .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}

@@ -1,0 +1,162 @@
+
+/* Base modal container */
+.task-history-modal {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 1000px; /* Giới hạn chiều rộng tối đa */
+    max-height: 80vh; /* Giới hạn chiều cao để tránh tràn màn hình */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Ẩn thanh cuộn thừa */
+    animation: fadeInScale 0.3s ease-out;
+}
+
+/* History Title within the modal header */
+.history-title {
+    padding: 20px;
+    margin: 0;
+    font-size: 1.5rem;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Container for general history messages (loading, error, no history) */
+.task-history-container {
+    padding: 20px;
+    text-align: center;
+    color: #555;
+}
+
+.task-history-container.error-message {
+    color: #dc3545; /* Red for error messages */
+    font-weight: 500;
+}
+
+/* Container for the history table, enabling internal scrolling */
+.history-table-container {
+    flex-grow: 1; /* Allows the table to take available space */
+    overflow-y: auto; /* Enable vertical scrolling for table content */
+    padding: 0 20px; /* Add horizontal padding */
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* Main history table styling */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    min-width: 600px; /* Ensure table doesn't get too squished */
+}
+
+/* Table header and data cells */
+.history-table th,
+.history-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Table header specific styles */
+.history-table th {
+    background-color: #e9ecef;
+    color: #495057;
+    font-weight: 600;
+    text-transform: uppercase;
+    position: sticky; /* Keep header visible when scrolling */
+    top: 0;
+    z-index: 10;
+}
+
+/* Styling for each history row */
+.history-table tbody tr.history-row {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.history-table tbody tr.history-row:hover {
+    background-color: #f1f1f1;
+}
+
+/* Expanded details row */
+.history-table tr.details-row td {
+    background-color: #fdfdfd;
+    padding: 15px 25px; /* More padding for details */
+    border-top: 1px dashed #e0e0e0; /* Dotted line to separate from main row */
+}
+
+/* Delta details list (inside the expanded row) */
+.delta-details-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.delta-details-list li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+    color: #555;
+}
+
+.delta-details-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Specific text styling for 'from' and 'to' values in delta */
+.delta-from {
+    color: #dc3545; /* Red for "from" value */
+    text-decoration: line-through; /* Strikethrough for old value */
+    font-style: italic;
+}
+
+.delta-arrow {
+    margin: 0 8px;
+    color: #6c757d;
+}
+
+.delta-to {
+    color: #28a745; /* Green for "to" value */
+    font-weight: 500;
+}
+
+/* Media Queries for Responsiveness specific to history elements */
+@media (max-width: 768px) {
+    .task-history-modal {
+        width: 95%;
+        margin: 20px; /* Add some margin on smaller screens */
+    }
+
+    .history-title {
+        font-size: 1.3rem;
+    }
+
+    .history-table th,
+    .history-table td {
+        padding: 8px 10px;
+    }
+
+    /* Make table scrollable horizontally if content overflows */
+    .history-table-container {
+        overflow-x: auto;
+    }
+
+    .history-table {
+        min-width: 600px; /* Keep minimum width for content readability */
+    }
+}
+
+@media (max-width: 480px) {
+    .history-title {
+        font-size: 1.2rem;
+    }
+}
+
+.avatar-changer {
+  width: 30px;           /* Đặt chiều rộng nhỏ */
+  height: 30px;          /* Đặt chiều cao bằng chiều rộng */
+  border-radius: 50%;    /* Đây là thuộc tính chính để tạo hình tròn */
+  object-fit: cover;     /* Giúp ảnh không bị méo, tự cắt cho vừa */
+  margin-right: 10px;    /* Tạo khoảng cách với tên bên cạnh */
+}

@@ -1,0 +1,260 @@
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; 
+  background-image: url("./../../assets/login/images/image1.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-color: #f3f4f6;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+                .login-content {
+                    background-color: white;
+                    padding: 2.5rem;
+                    border-radius: 1rem;
+                    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                    width: 100%;
+                    max-width: 420px;
+                    position: relative;
+                }
+                .login-image-container {
+                    display: flex;
+                    justify-content: center;
+                    margin-bottom: 1.5rem;
+                }
+                .logo-image {
+              
+                    width: 200px;
+     
+                    object-fit: cover;
+                }
+                .login-header {
+                    text-align: center;
+                    margin-bottom: 2rem;
+                    color: #374151;
+                    font-size: 1.25rem;
+                    font-weight: 600;
+                }
+                .email-input-container, .password-input-container {
+                    margin-bottom: 1.25rem;
+                }
+                .email-label, .password-label {
+                    display: block;
+                    font-size: 0.875rem;
+                    font-weight: 500;
+                    color: #4b5563;
+                    margin-bottom: 0.5rem;
+                }
+                .login-form input.email-input, .login-form input.password-input {
+                    width: 100%;
+                    padding: 0.75rem 1rem;
+                    border: 1px solid #d1d5db;
+                    border-radius: 0.5rem;
+                    outline: none;
+                    transition: all 0.2s ease;
+                    box-sizing: border-box;
+                    padding-right: 40px;
+                }
+                .login-form input:focus {
+                    border-color: #3b82f6;
+                    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+                }
+                .password-input-container {
+                    position: relative;
+                }
+                .password-toggle-icon {
+                    cursor: pointer;
+                    position: absolute;
+                    right: 1rem;
+                    top: 60%; 
+                    color: #6b7280;
+                }
+                .submit-button, .google-login-button {
+                    width: 100%;
+                    padding: 0.75rem;
+                    border: none;
+                    border-radius: 0.5rem;
+                    cursor: pointer;
+                    font-weight: 600;
+                    font-size: 0.95rem;
+                    transition: all 0.2s ease;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.75rem;
+                }
+                .submit-button {
+  /* Gradient với 3 màu để chuyển động đẹp hơn */
+  background: linear-gradient(to right, #6d28d9, #4f46e5, #a78bfa);
+  
+  /* Quan trọng: Làm cho nền gradient rộng gấp đôi nút bấm */
+  background-size: 200% auto;
+  
+  color: white;
+  padding: 0.85rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+               
+.submit-button:hover {
+  animation: gradient-animation 3s ease infinite;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+                .submit-button:disabled, .google-login-button:disabled {
+                    opacity: 0.6;
+                    cursor: not-allowed;
+                }
+          .google-login-button {
+  background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  color: #111;
+
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  background-size: 200% 200%;
+  animation: gradientIdle 6s ease infinite;
+
+  transition: all 0.4s ease-in-out;
+}
+
+.google-login-button:hover {
+  background: linear-gradient(135deg, #333 0%, #000 100%);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.google-login-button img {
+  width: 20px;
+  height: 20px;
+
+}
+
+/* Idle gradient animation (subtle for white tones) */
+@keyframes gradientIdle {
+  0% {
+    background-position: left center;
+  }
+  50% {
+    background-position: right center;
+  }
+  100% {
+    background-position: left center;
+  }
+}
+
+
+
+.separator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #9ca3af;
+                    margin: 1.5rem 0;
+                }
+                .separator::before, .separator::after {
+                    content: '';
+                    flex: 1;
+                    border-bottom: 1px solid #e5e7eb;
+                }
+                .separator:not(:empty)::before {
+                    margin-right: .5em;
+                }
+                .separator:not(:empty)::after {
+                    margin-left: .5em;
+                }
+                .alert {
+                    padding: 0.75rem 1rem;
+                    margin-top: 1rem;
+                    border-radius: 0.5rem;
+                    font-size: 0.9rem;
+                }
+                .alert-danger {
+                    color: #721c24;
+                    background-color: #f8d7da;
+                    border: 1px solid #f5c6cb;
+                }
+                .alert-success {
+                    color: #155724;
+                    background-color: #d4edda;
+                    border: 1px solid #c3e6cb;
+                }
+
+
+@media (max-width: 768px) {
+  .login-container {
+    /* Bỏ padding mặc định để form chiếm toàn bộ màn hình */
+    padding: 0;
+  }
+
+  .login-content {
+    /* Cho phép form chiếm toàn bộ chiều rộng và chiều cao */
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+
+    /* Bỏ bo góc và đổ bóng để trông giống một trang đầy đủ */
+    border-radius: 0;
+    box-shadow: none;
+
+    /* Căn giữa nội dung bên trong form */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .logo-image {
+    /* Giảm kích thước logo một chút cho cân đối */
+    width: 180px;
+  }
+
+  .login-header {
+    /* Giảm kích thước font cho tiêu đề */
+    font-size: 1.15rem;
+  }
+}
+
+/* Tinh chỉnh thêm cho các màn hình rất nhỏ (ví dụ: iPhone SE) */
+@media (max-width: 480px) {
+  .login-content {
+    /* Giảm padding để có nhiều không gian hơn */
+    padding: 1.5rem;
+  }
+
+  .submit-button, .google-login-button {
+    padding: 0.65rem;
+    font-size: 0.9rem;
+  }
+}

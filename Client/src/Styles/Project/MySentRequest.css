@@ -1,0 +1,354 @@
+/* --- src/Styles/Request/MySentRequests.css --- */
+
+.my-sent-requests-container {
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    margin: 20px;
+}
+
+.requests-title {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 700;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 15px;
+}
+
+/* Filter Section */
+.requests-filters {
+    margin-bottom: 20px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.filter-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    align-items: flex-end; /* Align buttons at the bottom */
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.filter-group input[type="text"],
+.filter-group select {
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box; /* Include padding and border in element's total width and height */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-group input[type="text"]:focus,
+.filter-group select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.filter-buttons {
+    grid-column: 1 / -1; /* Span across all columns */
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 10px;
+    padding-top: 10px;
+}
+
+.btn-filter {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-filter.primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-filter.primary:hover {
+    background-color: #0056b3;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.btn-filter.secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-filter.secondary:hover {
+    background-color: #5a6268;
+    box-shadow: 0 4px 10px rgba(108, 117, 125, 0.2);
+}
+
+
+/* Messages (Loading, Error, No Data) */
+.requests-message {
+    padding: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    background-color: #ffffff;
+    border-radius: 8px;
+    margin-top: 20px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.requests-message.error-message {
+    color: #dc3545;
+    font-weight: bold;
+    border: 1px solid #dc3545;
+    background-color: #ffebe9;
+}
+
+.requests-message.no-data {
+    color: #6c757d;
+    font-style: italic;
+}
+
+
+/* Requests Table */
+.requests-table-wrapper {
+    overflow-x: auto; /* Allows horizontal scrolling for small screens */
+    margin-top: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.requests-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px; /* Ensure table is wide enough on smaller screens */
+}
+
+.requests-table th,
+.requests-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e9ecef;
+    text-align: left;
+    font-size: 0.95rem;
+    vertical-align: middle; /* Align content vertically in middle */
+}
+
+.requests-table th {
+    background-color: #e9ecef;
+    color: #495057;
+    font-weight: 600;
+    text-transform: uppercase;
+    position: sticky;
+    top: 0;
+    z-index: 1; /* Make header sticky */
+}
+
+.requests-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.requests-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Status Badges */
+.status-pending {
+    background-color: #ffc107; /* Yellow */
+    color: #333;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.85em;
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+.status-approved {
+    background-color: #28a745; /* Green */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+.status-rejected {
+    background-color: #dc3545; /* Red */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+.status-unknown {
+    background-color: #6c757d; /* Gray */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+
+/* Pagination */
+.requests-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 0;
+    margin-top: 20px;
+    gap: 8px;
+}
+
+.requests-pagination .btn-pagination {
+    background-color: #007bff;
+    color: white;
+    border: 1px solid #007bff;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.2s ease;
+    min-width: 40px; /* Ensure buttons have minimum width */
+}
+
+.requests-pagination .btn-pagination:hover:not(:disabled) {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
+}
+
+.requests-pagination .btn-pagination:disabled {
+    background-color: #e9ecef;
+    border-color: #e9ecef;
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+.requests-pagination .btn-pagination.active {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .requests-title {
+        font-size: 1.8rem;
+    }
+
+    .filter-form {
+        grid-template-columns: 1fr; /* Stack filters vertically */
+    }
+
+    .filter-buttons {
+        justify-content: center; /* Center buttons on small screens */
+    }
+
+    .requests-table th,
+    .requests-table td {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+    .requests-table-wrapper {
+        margin-left: -20px; /* Adjust wrapper for full width on small screens */
+        margin-right: -20px;
+        border-radius: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .my-sent-requests-container {
+        padding: 10px;
+        margin: 10px;
+    }
+
+    .requests-title {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+
+    .requests-filters {
+        padding: 15px;
+    }
+
+    .btn-filter {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+
+    .requests-pagination .btn-pagination {
+        padding: 6px 10px;
+        font-size: 0.8em;
+    }
+}
+
+/* Styles for action column and buttons */
+.requests-table .col-actions {
+  width: 150px;
+  text-align: center;
+}
+
+
+.btn-action {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.85rem;
+  transition: opacity 0.2s;
+}
+
+.btn-action:hover {
+  opacity: 0.8;
+}
+
+.btn-action.approve {
+  background-color: #28a745; /* Màu xanh lá */
+  color: white;
+}
+
+.btn-action.reject {
+  background-color: #dc3545; /* Màu đỏ */
+  color: white;
+}
+
+/* (Bạn có thể đã có các style này từ component trước) */
+.requests-table .col-actions {
+  width: 120px;
+  text-align: center;
+}
+
+
+/* THÊM STYLE MỚI NÀY CHO NÚT HỦY */
+.btn-action.cancel {
+  background-color: #6c757d; /* Màu xám */
+  color: white;
+}

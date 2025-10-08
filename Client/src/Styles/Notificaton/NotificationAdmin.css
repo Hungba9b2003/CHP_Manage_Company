@@ -1,0 +1,317 @@
+/* src/Styles/Admin/AdminNotificationManagement.css */
+
+.admin-notification-management-container {
+    padding: 0px 20px 20px 20px;
+}
+
+.admin-notification-management-container h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* --- Filters --- */
+.notification-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    align-items: flex-end; /* Căn chỉnh các input/select dưới cùng */
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 180px; /* Đảm bảo đủ rộng trên màn hình nhỏ */
+}
+
+.filter-group label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+    font-size: 0.95em;
+}
+
+.filter-group input[type="text"],
+.filter-group input[type="date"],
+.filter-group select {
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 1em;
+    width: 100%;
+    box-sizing: border-box; /* Bao gồm padding và border trong width */
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon input {
+    padding-left: 35px; /* Khoảng trống cho icon */
+}
+
+.input-with-icon .fa-icon { /* Đảm bảo icon có class này hoặc điều chỉnh */
+    position: absolute;
+    left: 10px;
+    color: #888;
+}
+
+
+.date-filter-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-filter-group input {
+    flex: 1;
+}
+
+.date-filter-group span {
+    white-space: nowrap; /* Ngăn 'đến' bị ngắt dòng */
+    color: #666;
+}
+
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 10px; /* Căn chỉnh với các input khác */
+    min-width: unset; /* Không giới hạn min-width cho checkbox */
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 8px;
+    transform: scale(1.2); /* Phóng to checkbox một chút */
+}
+
+.filter-button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    align-self: flex-end; /* Căn chỉnh nút với các trường input */
+}
+
+.filter-button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Loading & Error --- */
+.loading-spinner, .error-message, .no-data {
+    text-align: center;
+    padding: 20px;
+    font-size: 1.1em;
+    color: #666;
+}
+
+.error-message {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.loading-spinner svg {
+    margin-bottom: 10px;
+}
+
+/* --- Table --- */
+.notification-table-info {
+    margin-bottom: 15px;
+    text-align: right;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.notification-table-wrapper {
+    overflow-x: auto; /* Cho phép cuộn ngang trên màn hình nhỏ */
+}
+
+.notification-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.notification-table th,
+.notification-table td {
+    padding: 12px 15px;
+    border: 1px solid #dee2e6;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.notification-table th {
+    background-color: #e9ecef;
+    font-weight: bold;
+    color: #495057;
+    cursor: pointer;
+    white-space: nowrap; /* Ngăn tiêu đề cột bị ngắt dòng */
+}
+
+.notification-table th svg {
+    margin-left: 5px;
+    font-size: 0.8em;
+}
+
+.notification-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.notification-table tr:hover {
+    background-color: #e2f0ff;
+}
+
+.read-status {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.read-status.read {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.read-status.unread {
+    background-color: #ffeeba;
+    color: #856404;
+}
+
+/* --- Actions --- */
+.action-button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85em;
+    margin-right: 5px;
+    transition: background-color 0.3s ease;
+    white-space: nowrap; /* Ngăn nút bị ngắt dòng */
+}
+
+.toggle-read-button {
+    background-color: #28a745;
+    color: white;
+}
+
+.toggle-read-button:hover {
+    background-color: #218838;
+}
+
+.delete-button {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-button:hover {
+    background-color: #c82333;
+}
+
+/* --- Pagination --- */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.pagination button {
+    padding: 8px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+.pagination button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+.pagination span {
+    font-size: 1em;
+    color: #333;
+}
+
+.pagination select {
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.notification-content {
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  max-width: 500px;               /* Tuỳ chỉnh chiều rộng */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .notification-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .date-filter-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .date-filter-group span {
+        text-align: center;
+        margin: 5px 0;
+    }
+
+    .filter-button {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .notification-table th,
+    .notification-table td {
+        padding: 8px 10px;
+        font-size: 0.9em;
+    }
+
+    .action-button {
+        display: block;
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+}
+

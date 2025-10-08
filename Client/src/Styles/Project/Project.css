@@ -1,0 +1,400 @@
+/* Chỉ áp dụng cho select (dropdown) */
+select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='gray' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+  padding-right: 30px;
+  cursor: pointer;
+}
+
+/* Không ảnh hưởng đến input, textarea v.v. */
+input.form-control,
+textarea.form-control {
+  background-image: none;
+  appearance: auto;
+  height: 43px;
+}
+
+.full-width-table {
+  width: 100%;
+  table-layout: auto; /* Tự động co giãn theo nội dung */
+  white-space: normal; /* Cho phép xuống dòng */
+}
+
+.full-width-table th,
+.full-width-table td {
+  white-space: normal; /* Không giới hạn chiều ngang */
+  word-break: break-word; /* Ngắt dòng nếu quá dài */
+  padding: 8px;
+  text-align: left;
+}
+
+.nowrap-column {
+  white-space: nowrap; /* Ép hiển thị trên 1 dòng */
+  text-align: center;
+  width: 50px; /* Hoặc điều chỉnh phù hợp */
+}
+.department-head-preview {
+  margin-top: 6px;
+}
+
+.department-head-preview .selected-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  background-color: #e6f4ea;
+  border-radius: 20px;
+  width: fit-content;
+}
+
+.department-head-preview .btn-select-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+.company-modal-content {
+  max-width: 900px;
+  width: 90%;
+  overflow-y: auto;
+  max-height: 95vh;
+}
+
+.company-modal-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.company-modal-field {
+  flex: 1 1 48%;
+  min-width: 240px;
+}
+
+.deleted-role {
+  background-color: #f5f5f5;
+  color: #aaa;
+  font-style: italic;
+}
+
+.action-button-group {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.project-section .permission-table {
+  font-size: 12px; /* smaller font for the project table */
+}
+
+.project-section .permission-table th, .project-section .permission-table td {
+  padding: 8px 12px; /* reduce padding to compact rows */
+}
+
+.project-section .permission-table th {
+  font-size: 13px; /* slightly larger text for column headers */
+}
+
+
+.project-section .action-button-group button {
+  font-size: 12px; /* smaller font for action buttons */
+  padding: 4px 8px; /* smaller padding */
+}
+
+/* Style for pagination buttons specific to the project section */
+.project-section .employees-pagination button {
+  font-size: 12px; /* smaller pagination buttons */
+  padding: 6px 10px; /* smaller padding */
+}
+
+/* Optional: Further compact the table rows in the project section */
+.project-section .permission-table tr td {
+  font-size: 12px; /* smaller font size */
+  padding: 6px 10px; /* compact the cells */
+}
+
+
+/* Nhan Su Phong Ban */
+.project-personnel-tab {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.personnel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.personnel-header h3 {
+    margin: 0;
+    color: #333;
+}
+
+.add-personnel-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.add-personnel-button:hover {
+    background-color: #0056b3;
+}
+
+.permission-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.permission-table th {
+  background-color: #6c8db4;
+  color: white;
+  padding: 10px; /* Giữ padding gốc cho các bảng không phải dự án */
+  text-align: left;
+}
+
+.permission-table td {
+  padding: 10px; /* Giữ padding gốc cho các bảng không phải dự án */
+  border-bottom: 1px solid #ddd;
+}
+
+/* THÊM MỚI: Các style cụ thể cho bảng dự án (.project-table) */
+.project-table {
+  font-size: 14px; /* Kích thước font mặc định cho các bảng dự án */
+}
+
+.project-table th,
+.project-table td {
+  padding: 8px 10px; /* Padding nhỏ gọn hơn cho các ô và tiêu đề của bảng dự án */
+}
+
+/* THÊM MỚI: Style cho bảng dự án trên màn hình nhỏ (mobile) */
+@media (max-width: 768px) {
+  /* Các quy tắc hiển thị display: block; width: 100%; cho .permission-table vẫn được áp dụng */
+  /* ... */
+
+  .project-table td {
+    font-size: 13px; /* Kích thước font nhỏ hơn nữa trên di động cho bảng dự án */
+    padding: 6px 8px; /* Padding cực kỳ nhỏ gọn trên di động cho bảng dự án */
+  }
+}
+/* Thêm vào cuối file Project.css */
+
+/* --- Style cho Tab Nhân sự --- */
+
+/* Ô chứa thông tin avatar và tên */
+.user-info-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar-in-table {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+/* Thẻ hiển thị vai trò */
+.role-tag {
+    background-color: #eef2ff;
+    color: #4338ca;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Nút Sửa, có thể làm màu xanh lá */
+.btn-edit-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border: 1px solid #16a34a;
+    background-color: #f0fdf4;
+    color: #16a34a;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-edit-role:hover {
+    background-color: #dcfce7;
+}
+
+
+.project-title {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 28px; /* Cỡ chữ lớn hơn một chút */
+  font-weight: 600; /* Hơi đậm */
+  color: #2c3e50; /* Màu xanh xám đậm */
+  border-bottom: 2px solid #ecf0f1; /* Đường kẻ chân màu xám rất nhạt */
+  padding-left: 20px;
+  padding-top: 10px;
+}
+
+/* Styles for the task count badge */
+.task-count-badge {
+  display: inline-block; /* Để áp dụng padding và background */
+  background-color: #e0f7fa; /* Màu nền nhẹ nhàng, ví dụ xanh nhạt */
+  color: #007bb6; /* Màu chữ đậm hơn */
+  padding: 4px 10px; /* Tăng padding để có không gian */
+  border-radius: 12px; /* Bo tròn góc */
+  font-weight: bold; /* Chữ đậm */
+  font-size: 13px; /* Kích thước chữ hơi lớn hơn */
+  min-width: 40px; /* Đảm bảo chiều rộng tối thiểu */
+  text-align: center; /* Căn giữa số */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Thêm bóng nhẹ */
+}
+
+/* Trong Styles/Admin/Permission.css hoặc một file CSS phù hợp khác */
+
+/* Đảm bảo cột vai trò có đủ không gian và căn giữa nội dung */
+.table-custom th.role-column-header,
+.table-custom td.role-cell {
+  text-align: center; /* Căn giữa nội dung trong cột vai trò */
+  vertical-align: middle; /* Căn giữa theo chiều dọc */
+  padding: 8px; /* Tăng padding để có thêm không gian */
+  width: 150px; /* Đặt chiều rộng cố định nếu cần để tránh nhảy */
+}
+
+/* Style cho thẻ span hiển thị vai trò */
+.role-tag {
+  display: inline-block; /* Quan trọng để có thể đặt padding, border-radius */
+  min-width: 90px; /* Đặt chiều rộng tối thiểu để các thẻ vai trò ít bị co lại quá mức */
+  padding: 0.3em 0.6em; /* Điều chỉnh padding cho phù hợp */
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 0.9em; /* Có thể điều chỉnh kích thước chữ */
+  text-align: center; /* Căn giữa text trong thẻ tag */
+  line-height: 1.2; /* Điều chỉnh line-height cho text */
+  box-sizing: border-box; /* Đảm bảo padding không làm tăng tổng chiều rộng */
+}
+
+/* Style cho dropdown khi chỉnh sửa */
+.role-select-dropdown {
+  width: auto; /* Để chiều rộng tự động theo nội dung */
+  min-width: 120px; /* Đặt chiều rộng tối thiểu tương đương với role-tag */
+  max-width: 150px; /* Giới hạn chiều rộng tối đa */
+  padding: 0.3em 0.6em; /* Match padding với role-tag */
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.9em; /* Match font size */
+  height: auto; /* Đảm bảo chiều cao linh hoạt */
+  line-height: 1.2; /* Match line-height */
+  box-sizing: border-box;
+  appearance: none; /* Loại bỏ style mặc định của trình duyệt */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #f8f8f8; /* Màu nền nhẹ */
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-6.5%200-12.3%203.2-16.2%208.1-3.9%204.9-4.9%2011.6-2.6%2017.6l139%20220c4.6%207.2%2012.7%2011.6%2021.5%2011.6s16.9-4.4%2021.5-11.6l139-220c2.3-6-.2-12.7-2.6-17.6z%22%2F%3E%3C%2Fsvg%3E'); /* Custom arrow */
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 12px;
+  cursor: pointer;
+  outline: none; /* Remove outline on focus */
+}
+
+.role-select-dropdown:focus {
+  border-color: #007bff; /* Highlight border on focus */
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* src/Styles/Request/Request.css */
+
+/* ... (Giữ nguyên tất cả các style hiện có) ... */
+
+/* --- THÊM CÁC STYLE MỚI BÊN DƯỚI DÒNG NÀY --- */
+
+.status-tag {
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  display: inline-block;
+  min-width: 80px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.status-not-started {
+  background-color: #6c757d; /* Màu xám */
+}
+
+.status-in-progress {
+  background-color: #007bff; /* Màu xanh dương */
+}
+
+.status-completed {
+  background-color: #28a745; /* Màu xanh lá cây */
+}
+
+.status-on-hold {
+  background-color: #ffc107; /* Màu vàng */
+}
+
+.status-behind-schedule {
+  background-color: #dc3545; /* Màu đỏ */
+}
+
+
+td .progress-bar-container {
+  /* Tăng kích thước để chứa vừa chữ và có viền đẹp */
+  width: 80px;
+  height: 25px; /* Chiều cao đúng ý bạn */
+  
+  /* Các style khác */
+  position: relative;
+  background-color: #b5b5b5;
+  border-radius: 17.5px; /* Chỉnh lại bo góc */
+  overflow: hidden;
+  border: 1px solid #b5b5b5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+td .progress-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: #28a745;
+  transition: width 0.3s ease;
+  z-index: 1;
+}
+
+td .progress-bar-text {
+  position: relative;
+  z-index: 2;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 0 4px;
+  white-space: nowrap;
+}

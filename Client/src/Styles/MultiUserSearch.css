@@ -1,0 +1,175 @@
+.user-search-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1001;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.user-search-modal-box {
+    background-color: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+    max-width: 900px;
+    margin: 5vh auto;
+}
+
+.user-search-modal-box.is-expanded {
+    width: 80vw;
+    max-width: 1200px;
+    min-height: 90vh; /* Buộc chiều cao tối thiểu là 90% chiều cao màn hình */
+}
+
+.user-search-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+.search-container_header {
+    flex-grow: 1;
+    position: relative;
+}
+.btn-icon-filter {
+    flex-shrink: 0;
+    border: 1px solid #ddd;
+    background-color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+.user-search-list-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 1rem 0;
+}
+
+.user-search-card {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border-radius: 30px;
+    color: #636364;
+    background-color: #FFF4DE;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.user-search-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+.user-search-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    gap: 4px;
+}
+
+.user-search-name {
+  font-weight: 500;
+}
+
+.user-search-username {
+  font-size: 0.875rem;
+  color: #888;
+}
+
+.user-search-card.selected-user {
+  background-color: #e6f4ea;
+  border-color: #499c60;
+}
+
+.user-role-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.user-role-tag {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+.assign-role-button {
+    background-color: #ff9900;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.8em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.assign-role-button:hover {
+    background-color: #e68a00;
+}
+
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #777;
+}
+
+.pagination-controls, .user-search-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+}
+.pagination-controls {
+    justify-content: center;
+}
+.pagination-page {
+    margin: 0 8px;
+    font-size: 0.9em;
+}
+.cancel-button, .user-search-modal-select-button {
+    padding: 8px 20px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.user-search-modal-select-button {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+@media screen and (max-width: 768px) {
+    .user-search-list-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .user-search-modal-box.is-expanded {
+        width: 90vw;
+        max-width: none;
+    }
+    .user-search-header{
+        flex-direction: column;
+    }
+}

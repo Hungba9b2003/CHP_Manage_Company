@@ -1,0 +1,43 @@
+/* LoadingOverlay.css */
+
+.loading-overlay {
+  /* Lớp phủ toàn màn hình */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* Nền mờ */
+  background-color: rgba(0, 0, 0, 0.6);
+  
+  /* Dùng flexbox để căn giữa spinner */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  /* Đảm bảo nó luôn nằm trên cùng */
+  z-index: 9999;
+}
+
+.spinner {
+  /* Kích thước của spinner */
+  width: 60px;
+  height: 60px;
+  
+  /* Màu sắc và độ dày */
+  border: 6px solid rgba(255, 255, 255, 0.3); /* Vòng tròn nền */
+  border-top-color: #ffffff; /* Màu của phần quay */
+  border-radius: 50%;
+  
+  /* Animation */
+  animation: spin 1s linear infinite;
+}
+
+/* Định nghĩa animation quay tròn */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,269 @@
+/* Profile.css */
+
+.profile-container {
+  padding: 2rem;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+}
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 1.5rem;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.profile-header-info h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.profile-header-info p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+.profile-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+/* === MAIN INFO GRID (3 COLUMNS) === */
+.profile-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* Tạo 3 cột bằng nhau */
+  gap: 1.75rem;
+  /* Khoảng cách giữa các item */
+}
+
+.profile-info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-info-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.profile-info-label svg {
+  margin-right: 8px;
+  color: #9ca3af;
+}
+
+.profile-info-value {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: white;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.profile-info-value[readOnly] {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border-color: transparent;
+  pointer-events: none;
+}
+
+.profile-info-value:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* === GENDER SELECTOR === */
+.gender-group {
+  display: flex;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.gender-option {
+  padding: 0.65rem 1.5rem;
+  cursor: pointer;
+  text-align: center;
+  background-color: white;
+  color: #4b5563;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gender-option.active {
+  background-color: #3b82f6;
+  color: white;
+  font-weight: 500;
+}
+
+
+/* === ACTION BUTTONS === */
+.btn-edit,
+.btn-save,
+.btn-cancel {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-edit {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #2563eb;
+}
+
+.btn-save {
+  background-color: #10b981;
+  color: white;
+}
+
+.btn-save:hover {
+  background-color: #059669;
+}
+
+.btn-cancel {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+}
+
+.btn-cancel:hover {
+  background-color: #e5e7eb;
+}
+
+.full-width-item {
+  grid-column: 1 / -1;
+  /* Đảm bảo nó chiếm toàn bộ chiều rộng của grid */
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin-top: 20px;
+}
+
+.organizational-roles-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Thêm các thuộc tính sau để xử lý nội dung dài */
+  max-height: 25vh;
+  /* Giới hạn chiều cao tối đa của container */
+  overflow-y: auto;
+  /* Thêm thanh cuộn dọc nếu nội dung vượt quá chiều cao */
+  padding-right: 15px;
+  /* Thêm padding để tránh thanh cuộn dính vào nội dung */
+}
+
+.org-role-item {
+  display: flex;
+  flex-wrap: wrap;
+  /* Cho phép các phần tử con xuống dòng khi hết chỗ */
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background-color: #f0f0f0;
+  border-radius: 4px;
+}
+
+.org-role-icon {
+  color: #007bff;
+}
+
+.org-role-tag {
+  background-color: #6c757d;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: normal;
+  margin-left: 5px;
+}
+
+.org-role-value {
+  display: flex;
+  flex-wrap: wrap;
+  /* Quan trọng: Cho phép các phần tử bên trong xuống dòng */
+  align-items: center;
+  gap: 5px;
+  word-break: break-word;
+  /* Ngắt từ nếu từ quá dài */
+}
+
+.org-role-icon {
+  width: 40px;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 1024px) {
+  .profile-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    /* Chuyển thành 2 cột */
+  }
+}
+
+@media (max-width: 768px) {
+  .organizational-roles-container {
+    max-height: 35vh;
+    /* Tăng chiều cao tối đa trên điện thoại nếu cần */
+  }
+
+  .org-role-icon {
+    width: 20px;
+  }
+
+  .profile-container {
+    padding: 1rem;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .profile-actions {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+    margin-left: 0;
+  }
+
+  .profile-avatar {
+    margin-right: 0;
+    margin-bottom: 1rem;
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile-info-grid {
+    grid-template-columns: 1fr;
+    /* Chuyển thành 1 cột */
+  }
+}

@@ -1,0 +1,114 @@
+/* ================================================== */
+/* === 1. CÁC STYLE CƠ BẢN (DESKTOP FIRST) === */
+/* ================================================== */
+
+
+
+/* Wrapper trực tiếp của các nút, có đường kẻ dưới */
+.navbar-content {
+  display: flex;
+  background-color: #fff;
+  flex-direction: row;
+  /* Mặc định các item xếp hàng ngang */
+  border-bottom: 2px solid var(--border-color);
+  /* Đường kẻ dưới của toàn bộ navbar */
+  margin-top: 10px;
+  width: -webkit-fill-available;
+  border-radius: 8px 8px 0px 0px;
+  position: relative;
+  top: 0;
+  width: 100%; /* Đặt độ rộng 100% */
+  z-index: 998;
+}
+
+/* Các mục (item) trong navbar */
+/* Ta reset style của button và tập trung style vào thẻ <a> bên trong */
+.navbar-item {
+  background: none;
+  border: none;
+  padding: 0;
+  /* Reset padding của button */
+  cursor: pointer;
+}
+
+/* Style chính cho các link điều hướng */
+.navbar-link {
+  display: inline-block;
+  padding: 12px 16px;
+  /* Tăng padding để dễ bấm hơn */
+  font-weight: 600;
+  font-size: 16px;
+  color: #555;
+  text-decoration: none;
+  position: relative;
+
+  /* MẸO CHỐNG GIẬT LAG: Thêm border trong suốt để giữ chỗ */
+  border-bottom: 3px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+/* Hiệu ứng khi rê chuột vào link */
+.navbar-link:hover {
+  color: #2f43f5;
+}
+
+/* Style cho link đang được chọn (active) */
+.navbar-link.active {
+  color: #2f43f5;
+  border-bottom-color: #2f43f5;
+  /* Chỉ đổi màu border, không thêm mới */
+}
+
+
+/* ================================================== */
+/* === 2. RESPONSIVE CHO DI ĐỘNG (TABLET & MOBILE) === */
+/* ================================================== */
+@media (max-width: 768px) {
+
+  .navbar-content {
+    width: max-content !important;
+  }
+}
+
+@media (min-width: 768px) {
+
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+    /* Chuyển layout thành 2 cột */
+  }
+
+}
+
+
+/* ================================================== */
+/* === 3. STYLE CHO MÀN HÌNH LỚN                  === */
+/* ================================================== */
+
+/* Khi chiều rộng màn hình TỪ 1200px TRỞ LÊN, các style này sẽ được áp dụng.
+  Chúng sẽ ghi đè cả style mặc định và style cho laptop.
+*/
+
+@media (min-width: 1200px) {
+
+  .container {
+    max-width: 1400px;
+    /* Giới hạn chiều rộng tối đa để nội dung không quá trải dài */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .navbar-link {
+    padding: 16px 24px;
+  }
+
+  .grid-container {
+    grid-template-columns: repeat(3, 1fr);
+    /* Chuyển layout thành 3 cột */
+  }
+
+  .card {
+    padding: 30px;
+    /* Tăng padding cho không gian thoáng hơn */
+  }
+
+}

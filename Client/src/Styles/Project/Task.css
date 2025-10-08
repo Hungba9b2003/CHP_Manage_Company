@@ -1,0 +1,1276 @@
+.input-task-title:focus {
+  outline: none;
+  border-color: #007bff !important;
+  background-color: #fff;
+  box-shadow: none !important;
+}
+
+.input-subtask-title:focus {
+  outline: none;
+  border-color: #007bff !important;
+  background-color: #fff;
+  box-shadow: none !important;
+}
+
+.btn-add-task {
+  display: flex;
+  width: 100%;
+  padding: 12px 0;
+  color: #333333;
+  justify-content: flex-start;
+  align-items: center;
+  border: 1px solid #cccccc;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+
+.input-wrapper {
+  display: flex;
+  position: relative;
+  width: 60vh;
+
+}
+
+.input-task-title {
+  width: 100%;
+  padding: 12px 80px 12px 8px;
+  /* đủ chỗ cho button */
+  border: 1px solid #cccccc;
+  border-radius: 0 0 8px 8px;
+  background-color: #ffffff;
+  color: #333;
+}
+
+.input-task-button {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  height: 28px;
+  padding: 0 10px;
+  font-size: 14px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-add-subtask-detail:hover {
+  background-color: #007bff !important;
+  color: white;
+
+}
+
+
+.scroll-wrapper {
+  overflow: auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  max-height: 70vh;
+  font-size: 12px;
+}
+
+/* Header + Dòng */
+.task-header-row,
+.task-row {
+  display: flex;
+  white-space: nowrap;
+  align-items: stretch;
+    position: relative;
+}
+
+/* Sticky cho header */
+.task-header-row {
+  display: flex;
+  position: sticky;
+  top: 0;
+  background-color: #007bff;
+  color: white;
+  z-index: 10;
+  border-bottom: 1px solid #ccc;
+  width: max-content;
+  /* hoặc min-width phù hợp */
+}
+
+/* Mỗi ô */
+.task-col {
+  padding: 6px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-right: 1px solid #ccc;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+}
+
+/* Loại bỏ viền phải ở ô cuối cùng */
+.task-row .task-col:last-child,
+.task-header-row .task-col:last-child {
+  border-right: none;
+}
+
+/* Các cột (định kích thước) */
+.col-drag {
+  width: 100px;
+  justify-content: flex-start;
+  gap: 0.5vh;
+}
+
+.col-heading {
+  min-width: 100px;
+}
+
+.col-title {
+  min-width: 300px;
+  max-width: 300px;
+  white-space: wrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.col-progress {
+  min-width: 150px;
+}
+
+.col-status {
+  min-width: 200px;
+}
+
+.col-user {
+  min-width: 250px;
+  max-width: 250px;
+}
+
+.col-date {
+  cursor: pointer;
+  min-width: 140px;
+}
+
+.col-note {
+  min-width: 200px;
+}
+
+.col-action {
+  min-width: 100px;
+}
+
+
+.heading-label {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #e0e0e0;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Input subtask */
+.subtask-input {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  margin-left: 40px;
+}
+
+.subtask-input input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.subtask-input button {
+  display: flex;
+  padding: 9px 12px;
+  border: none;
+  margin-left: 8px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Hover effect */
+.task-row:hover {
+  background-color: #f0f8ff;
+  width: max-content;
+  /* Giữ nguyên chiều rộng của dòng khi hover */
+}
+
+
+.hidden-on-row {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+
+}
+
+/* Khi hover vào task-row thì hiện */
+.task-row:hover .hidden-on-row {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.input-wrapper {
+  position: relative;
+  width: 60vh;
+  /* hoặc bạn có thể dùng 100% nếu trong container linh hoạt */
+}
+
+
+
+.input-task-title {
+  width: 100%;
+  height: 36px;
+  padding-right: 50px;
+  /* đủ chỗ cho button bên trong */
+  padding-left: 10px;
+  font-size: 14px;
+}
+
+
+
+/* Làm nổi bật dòng khi có thể thả vào làm con */
+.task-row.is-drop-over {
+  background-color: #eaf3ff;
+  outline: 2px dashed #3e8ed0;
+}
+
+/* Nút bấm trên dòng (hiện khi hover) */
+.task-row .btn-action {
+  visibility: hidden;
+  /* Ẩn đi mặc định */
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #f0f0f0;
+  border: 1px solid #dbdbdb;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 0 2px;
+}
+
+.task-row:hover .btn-action {
+  visibility: visible;
+  /* Hiện ra khi hover */
+  opacity: 1;
+}
+
+.task-row .btn-action:hover {
+  background: #e0e0e0;
+}
+
+
+/* Tag trạng thái */
+.status-tag {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  color: white;
+  text-align: center;
+}
+
+.progress-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Thanh tiến độ */
+.progress-bar-container {
+  width: 75%;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  height: 8px;
+  margin-right: 8px;
+}
+
+.progress-bar {
+  flex-grow: 1;
+  height: 100%;
+  background-color: #48c78e;
+  border-radius: 4px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: rgb(82, 196, 26);
+  /* Màu của phần đã hoàn thành */
+  border-radius: 4px;
+  transition: width 0.3s ease-in-out;
+  /* Tùy chọn: Hiệu ứng chuyển động mượt mà */
+}
+
+.task-col.col-progress {
+  display: flex;
+  align-items: center;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #777;
+}
+
+
+/* Avatar người dùng */
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #3e8ed0;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.task-col.col-user {
+  display: flex;
+  align-items: center;
+}
+
+
+
+
+
+.modal-main-content {
+  flex-grow: 1;
+  overflow: auto;
+  /* Cho phép cuộn dọc */
+}
+
+.subtask-modal-header {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 24px;
+  border-bottom: 1px solid #dfe1e6;
+  flex-shrink: 0;
+}
+
+.subtask-modal-header label {
+  display: block;
+  font-weight: 600;
+  color: #5e6c84;
+  margin-bottom: 8px;
+  margin-top: 20px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.subtask-modal-header h4 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.subtask-modal-body {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+  /* Quan trọng để 2 cột có thể cuộn độc lập */
+}
+
+.subtask-main-content {
+  width: 65%;
+  padding: 16px 24px;
+  overflow-y: auto;
+  /* Cho phép cột trái cuộn */
+  border-right: 1px solid #dfe1e6;
+}
+
+.subtask-details-panel {
+  width: 35%;
+  padding: 16px 24px;
+  overflow-y: auto;
+  /* Cho phép cột phải cuộn */
+  background-color: #f4f5f7;
+}
+
+.subtask-action-buttons {
+  margin-bottom: 24px;
+}
+
+.subtask-action-buttons .btn {
+  margin-right: 8px;
+}
+
+.subtask-section {
+  margin-bottom: 24px;
+}
+
+.subtask-section>label {
+  display: block;
+  font-weight: 600;
+  color: #5e6c84;
+  margin-bottom: 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.description-content {
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+  min-height: 50px;
+}
+
+.description-content:hover {
+  background-color: #ebecf0;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #5e6c84;
+  white-space: nowrap;
+  padding-right: 10px;
+}
+
+/* Custom Dropdowns */
+.status-dropdown-toggle,
+.user-dropdown-toggle {
+  background-color: #f4f5f7 !important;
+  border: none !important;
+  text-align: right !important;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.status-dropdown-toggle:hover,
+.user-dropdown-toggle:hover {
+  background-color: #dfe1e6 !important;
+}
+
+
+.progress-container {
+  width: 100%;
+  /* Hoặc một độ rộng cụ thể, ví dụ: 300px */
+  padding: 10px 0;
+  /* Tạo chút không gian xung quanh */
+}
+
+/* --- Đây là phần quan trọng --- */
+
+/* Khung chính của thanh tiến trình */
+.progress-bar-wrapper {
+  position: relative;
+  /* Rất quan trọng để định vị các phần tử con */
+  height: 20px;
+  /* Chiều cao của thanh tiến trình */
+  background-color: #e0e0e0;
+  /* Màu nền của phần chưa hoàn thành */
+  border-radius: 14px;
+  /* Nửa chiều cao để tạo bo tròn hoàn hảo */
+
+  /* Các thuộc tính này dùng để CĂN GIỮA TEXT */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Đảm bảo phần fill bên trong cũng bị bo tròn theo */
+  overflow: hidden;
+}
+
+/* Lớp màu xanh thể hiện tiến độ */
+
+/* Text hiển thị (ví dụ: 2/3) */
+.progress-bar-label {
+  position: relative;
+  /* Hoặc z-index: 1; để đảm bảo nó luôn nằm trên lớp màu xanh */
+  color: black;
+  /* Màu chữ */
+  font-size: 14px;
+  font-weight: bold;
+  /* Hiệu ứng nâng cao: Chữ sẽ tự đổi màu khi nền thay đổi */
+  mix-blend-mode: difference;
+  filter: invert(1);
+}
+
+.scrollable-table-container {
+  max-height: 300px;
+  /* Chiều cao tối đa */
+  border-radius: 4px;
+  overflow-y: auto;
+  /* Cho phép cuộn dọc */
+  border: 1px solid #adb5bd;
+  border-radius: 8px 8px 0 0;
+}
+
+
+.status-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 3px;
+  white-space: nowrap;
+  line-height: 1.5;
+  border: none;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.status-tag.todo {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.status-tag.in-progress {
+  background-color: #0052cc;
+  color: #fff;
+}
+
+.status-tag.done {
+  background-color: #57d9a3;
+  color: #006644;
+}
+
+.status-tag.cancelled {
+  background-color: #ffebe6;
+  color: #de350b;
+}
+
+
+
+/* Wrapper để định vị mũi tên tùy chỉnh */
+.status-dropdown {
+  display: inline-block;
+}
+
+.status-toggle {
+  width: 150px;
+  cursor: pointer;
+  position: relative;
+
+}
+
+.status-tag {
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  transition: box-shadow 0.2s;
+}
+
+.status-tag:hover {
+  box-shadow: 0 0 0 2px rgba(38, 132, 255, 0.3);
+}
+
+.dropdown-arrow-icon {
+  margin-left: 8px;
+  font-size: 12px;
+}
+
+.status-menu {
+  position: absolute !important;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-height: 220px;
+
+}
+
+.status-item {
+  font-size: 13px;
+  padding: 6px 12px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.status-item:hover {
+  filter: brightness(0.9);
+}
+
+.modal-footer-task-detail {
+  margin-right: 40px;
+  margin-top: 0px !important;
+  flex-shrink: 0;
+  display: flex;
+  /* Dùng flexbox để các nút nằm cạnh nhau */
+  gap: 10px;
+  /* Khoảng cách giữa các nút */
+  justify-content: flex-end;
+  /* Đẩy các nút sang phải */
+  align-items: center;
+  z-index: 10;
+  /* Đảm bảo nút nằm trên các nội dung khác khi cuộn */
+}
+
+/* Đảm bảo các nút Bootstrap nhỏ hơn */
+.modal-footer-actions .btn {
+  font-size: 0.875rem;
+  /* Kích thước chữ nhỏ hơn */
+  padding: 0.375rem 0.75rem;
+  /* Kích thước padding nhỏ hơn */
+}
+
+
+
+/* task con */
+/* Container cho bảng con, cho phép cuộn ngang nếu bảng quá rộng */
+.scrollable-table-container {
+  overflow-x: auto;
+  /* Cho phép cuộn ngang */
+  margin-top: 15px;
+  border: 1px solid #e0e0e0;
+  /* Border tổng thể cho container */
+  border-radius: 8px 8px 0 0;
+  /* Bo tròn các góc */
+}
+
+/* Định kiểu cho bảng con */
+.sub-task-table {
+  width: 100%;
+  border-collapse: collapse;
+  /* Xóa khoảng cách giữa các border của ô */
+  min-width: 600px;
+  /* Đảm bảo bảng không quá nhỏ, cho phép cuộn nếu màn hình nhỏ */
+}
+
+/* Header của bảng */
+.sub-task-table thead {
+  background-color: #f8f8f8;
+  /* Màu nền cho header */
+  border-bottom: 1px solid #e0e0e0;
+  /* Đường kẻ dưới header */
+}
+
+.sub-task-table th {
+  padding: 12px 15px;
+  /* Padding cho header */
+  text-align: left;
+  font-weight: 600;
+  /* Đậm hơn một chút */
+  color: #333;
+  /* Màu chữ đậm */
+  white-space: nowrap;
+  /* Ngăn tiêu đề bị xuống dòng */
+  border-right: 1px solid #e0e0e0;
+  /* Đường kẻ dọc giữa các cột header */
+}
+
+.sub-task-table th:last-child {
+  border-right: none;
+  /* Không có đường kẻ ở cột cuối cùng */
+}
+
+/* Các hàng của bảng */
+.sub-task-table tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  /* Đường kẻ ngang giữa các hàng */
+}
+
+.sub-task-table tbody tr:last-child {
+  border-bottom: none;
+  /* Không có đường kẻ ở hàng cuối cùng */
+}
+
+.sub-task-table tbody tr:hover {
+  background-color: #f5f5f5;
+  /* Hiệu ứng hover cho hàng */
+}
+
+/* Các ô dữ liệu */
+.sub-task-table td {
+  padding: 10px 15px;
+  /* Padding cho ô dữ liệu */
+  vertical-align: middle;
+  /* Căn giữa nội dung theo chiều dọc */
+  border-right: 1px solid #f0f0f0;
+  /* Đường kẻ dọc giữa các cột dữ liệu */
+
+  /* Xử lý text tràn bằng dấu ... */
+  max-width: 150px;
+  /* Chiều rộng tối đa mặc định cho các cột */
+  white-space: nowrap;
+  /* Ngăn text xuống dòng */
+  overflow: hidden;
+  /* Ẩn phần text tràn */
+  text-overflow: ellipsis;
+  /* Hiển thị dấu ... cho text tràn */
+}
+
+.sub-task-table td:last-child {
+  border-right: none;
+  /* Không có đường kẻ ở cột cuối cùng */
+}
+
+/* Chiều rộng cố định cho các cột */
+.sub-task-table th:nth-child(1),
+.sub-task-table td:nth-child(1) {
+  width: 30%;
+  /* Tên công việc */
+  min-width: 200px;
+  /* Đảm bảo không quá nhỏ */
+}
+
+.sub-task-table th:nth-child(2),
+.sub-task-table td:nth-child(2) {
+  width: 25%;
+  /* Người phụ trách */
+  min-width: 180px;
+}
+
+.sub-task-table th:nth-child(3),
+.sub-task-table td:nth-child(3) {
+  width: 20%;
+  /* Tiến độ */
+  min-width: 120px;
+}
+
+.sub-task-table th:nth-child(4),
+.sub-task-table td:nth-child(4) {
+  width: 25%;
+  /* Trạng thái */
+  min-width: 150px;
+}
+
+/* Custom styles cho UserSelect và Select bên trong bảng con */
+.sub-task-table .UserSelect__control,
+.sub-task-table .status-select__control {
+  min-height: 30px;
+  /* Giảm chiều cao của select trong bảng */
+  font-size: 0.85rem;
+  /* Giảm font size */
+}
+
+.sub-task-table .UserSelect__value-container,
+.sub-task-table .status-select__value-container {
+  padding: 2px 8px;
+  /* Giảm padding */
+}
+
+.sub-task-table .UserSelect__indicators,
+.sub-task-table .status-select__indicators {
+  height: 30px;
+  /* Điều chỉnh chiều cao của indicators */
+}
+
+/* Tiến độ bên trong bảng */
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-bar-wrapper {
+  flex-grow: 1;
+  /* Cho phép thanh tiến độ mở rộng */
+  height: 20px;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  /* Để label có thể nằm trên fill */
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: #52c41a;
+  /* Màu xanh lá cây */
+  border-radius: 10px;
+  transition: width 0.3s ease-in-out;
+}
+
+.progress-bar-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #333;
+  /* Màu chữ của label */
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+
+.member-filter-container {
+  display: flex;
+  align-items: center;
+
+}
+
+.avatar-list {
+  display: flex;
+}
+
+.avatar-item {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background-color: #6c757d;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  overflow: hidden;
+  /* Đảm bảo ảnh không bị tràn ra ngoài */
+}
+
+/* Hiệu ứng xếp chồng quan trọng nằm ở đây */
+.avatar-item:not(:first-child) {
+  margin-left: -12px;
+}
+
+.avatar-item:hover {
+  transform: translateY(-3px);
+  z-index: 10;
+  /* Đưa avatar lên trên khi hover */
+}
+
+.avatar-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-item .initials {
+  font-size: 12px;
+}
+
+/* Kiểu cho avatar được chọn */
+.avatar-item.selected {
+  border-color: #007bff;
+  /* Màu xanh để làm nổi bật */
+  transform: scale(1.1);
+  z-index: 20;
+}
+
+/* Kiểu riêng cho nút "All" */
+.avatar-item.all-users {
+  background-color: #e9ecef;
+  color: #343a40;
+  font-size: 14px;
+}
+
+.avatar-item.all-users.selected {
+  border-color: #28a745;
+  /* Màu xanh lá cho "All" */
+  color: #28a745;
+}
+
+.avatar-item:hover {
+  transform: translateY(-3px);
+  z-index: 10;
+}
+
+/* THAY ĐỔI KIỂU CỦA AVATAR ĐƯỢC CHỌN */
+.avatar-item.selected {
+  border-color: #007bff;
+  /* Dùng box-shadow thay vì transform để trông đẹp hơn khi chọn nhiều */
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.7);
+  z-index: 5;
+  /* Thấp hơn hover để đảm bảo avatar được hover luôn nổi lên trênสุด */
+}
+
+/* Kiểu riêng cho nút "All" */
+.avatar-item.all-users.selected {
+  border-color: #28a745;
+  box-shadow: 0 0 8px rgba(40, 167, 69, 0.7);
+}
+
+
+/* Container chính cho các avatar */
+.related-users {
+  display: flex;
+  align-items: center;
+  /* Thêm padding-left để avatar đầu tiên không bị dính vào cạnh */
+  padding-left: 12px;
+}
+
+/* Kiểu chung cho tất cả avatar và ô '+N' */
+.related-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  /* Đảm bảo ảnh đại diện vừa vặn trong hình tròn */
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  /* Border trắng để tách biệt khi chồng lên nhau */
+  transition: transform 0.2s ease, margin-left 0.2s ease;
+  /* Thêm transition cho margin */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background-color: #e0e0e0;
+  /* Màu nền cho ô '+N' hoặc khi ảnh chưa tải */
+
+  /* Dùng để căn giữa text trong ô '+N' */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 11px;
+  /* Giảm nhẹ font-size để vừa hơn */
+  font-weight: 600;
+  color: #333;
+}
+
+/* Đây là chìa khóa để tạo hiệu ứng xếp chồng */
+/* Áp dụng margin âm cho mọi avatar NGOẠI TRỪ avatar đầu tiên */
+.related-avatar+.related-avatar {
+  margin-left: -12px;
+  /* Kéo avatar về bên trái 12px, tạo hiệu ứng chồng lên nhau */
+}
+
+/* Hiệu ứng khi hover */
+.related-avatar:hover {
+  transform: translateY(-2px);
+  /* Nhấc nhẹ avatar lên */
+  position: relative;
+  /* Đảm bảo nó nổi lên trên */
+  z-index: 10;
+}
+
+/* Khi hover vào một avatar, avatar ngay sau nó cũng nên dãn ra một chút để có chỗ */
+.related-avatar:hover+.related-avatar {
+  margin-left: -6px;
+}
+
+
+
+
+/* Note cell
+/* --- CSS cho phần hiển thị trong bảng --- */
+.note-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.note-text {
+  margin: 0;
+  /* Bạn có thể dùng lại class .truncate cũ hoặc không cần nếu đã xử lý bằng JS */
+}
+
+.read-more-btn {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.read-more-btn:hover {
+  text-decoration: underline;
+}
+
+
+/* --- CSS cho Modal --- */
+
+/* Lớp nền mờ phía sau modal */
+.note-modal-backdrop {
+  position: fixed;
+  /* Che toàn bộ màn hình */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  /* Màu đen mờ */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  /* Luôn nổi trên cùng */
+  animation: fadeIn 0.3s ease;
+}
+
+/* Khung chứa nội dung của modal */
+.note-modal-content {
+  background-color: white;
+  padding: 20px 25px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 600px;
+  /* Chiều rộng tối đa */
+  max-height: 80vh;
+  /* Chiều cao tối đa */
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Phần đầu của modal */
+.note-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #dee2e6;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.note-modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* Nút đóng modal */
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  font-weight: bold;
+  line-height: 1;
+  color: #000;
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+/* Phần thân (nội dung chính) của modal */
+.note-modal-body {
+  overflow-y: auto;
+  /* Thêm thanh cuộn nếu nội dung quá dài */
+}
+
+/* Hiệu ứng animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+.datepicker-on-top {
+  z-index: 9999 !important;
+  /* !important để đảm bảo ghi đè lên các style khác */
+}
+
+.datepicker-wrapper {
+  position: relative;
+}
+
+
+.avatar-stack {
+  display: flex;
+  align-items: center;
+
+}
+
+
+/* Style cho breadcrumb item bình thường */
+.breadcrumb-item {
+  color: #0d6efd;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.breadcrumb-item:hover {
+  text-decoration: underline;
+  color: #0056b3;
+}
+
+/* === CSS MỚI: Style cho breadcrumb item đang active === */
+.breadcrumb-item.is-active {
+  color: #495057;
+  /* Màu text thông thường, không phải màu link */
+  font-weight: bold;
+  /* In đậm để nhấn mạnh */
+  cursor: default;
+  /* Con trỏ mặc định, cho biết không thể click */
+}
+
+/* Vô hiệu hóa hiệu ứng hover cho item đang active */
+.breadcrumb-item.is-active:hover {
+  text-decoration: none;
+  /* Không gạch chân */
+  color: #495057;
+  /* Giữ nguyên màu */
+}
+
+.pending-approval-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* Khoảng cách giữa icon và chữ */
+  padding: 12px 15px;
+  background-color: #fffbe6;
+  /* Màu vàng nhạt */
+  border-bottom-left-radius: 8px;
+  /* Bo tròn góc */
+  border-bottom-right-radius: 8px;
+  color: #8a6d3b;
+  /* Màu chữ nâu vàng */
+  font-size: 0.9rem;
+}
+
+.pending-approval-notice .svg-inline--fa {
+  font-size: 1.1rem;
+}
+
+.task-row.is-pending-approval {
+  width: max-content;
+  /* Giữ nguyên chiều rộng của dòng */
+  background-color: #efefef;
+  /* Màu xám rất nhạt */
+
+}
+
+/* Ghi đè con trỏ chuột cho các phần tử không bị vô hiệu hóa */
+.task-row.is-pending-approval .col-title,
+.task-row.is-pending-approval .col-drag {
+  cursor: pointer !important;
+  /* Đảm bảo vẫn có thể click/kéo */
+}
+
+/* Đảm bảo các nút bị vô hiệu hóa có con trỏ chuột đúng */
+.task-row.is-pending-approval button:disabled {
+  cursor: not-allowed;
+}
+
+.approved-notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* Khoảng cách giữa icon và chữ */
+  font-size: 0.8rem;
+  /* Cỡ chữ nhỏ */
+  color: #28a745;
+  /* Màu xanh lá cây */
+  margin-top: 5px;
+  padding-left: 5px;
+  /* Căn lề với Select box */
+}
+
+.filter-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-form .filter-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.subtask-details-panel {
+  min-width: 430px;
+}
+
+@media (max-width: 992px) {
+
+  .col-title {
+    white-space: nowrap;
+
+  }
+
+  .subtask-main-content {
+    min-width: 300px;
+
+  }
+
+  .subtask-modal-body {
+    overflow-x: auto;
+  }
+
+  .subtask-main-content {
+    padding: 8px 5px !important;
+  }
+
+  .sub-task-table {
+    min-width: 500px;
+    font-size: 12px;
+  }
+}
+
+.permission-sidebar button {
+  white-space: nowrap;
+}
+
+
+/* Update the container to manage scrolling */
+.scroll-wrapper {
+  overflow: auto; /* Handles both vertical and horizontal scrolling */
+  max-height: 70vh;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  /* Add this to create a stacking context for sticky columns */
+  position: relative; 
+}
+
+/* Headers and Rows */
+.task-header-row,
+.task-row {
+  display: flex;
+  white-space: nowrap;
+  align-items: stretch;
+  /* Use a min-width to prevent shrinking */
+  min-width: fit-content;
+}
+
+/* Sticky Columns */
+.sticky-col {
+  position: sticky;
+  /* Set the horizontal sticky position. This is the key. */
+  left: 0; 
+  /* Also set a z-index to ensure it sits on top of other content */
+  z-index: 20; 
+  background-color: white; /* Important to hide content behind it */
+}
+
+/* Specific styling for your two sticky columns */
+.sticky-col-1 {
+  left: 0px;
+  min-width: 100px;
+  max-width: 100px;
+}
+.sticky-col-2 {
+  left: 100px; /* This is 100px from the left, after the first sticky column */
+  min-width: 300px;
+  max-width: 300px;
+}
+
+/* Ensure the background color is set on the sticky columns */
+.task-row .task-col {
+    /* Your existing styles... */
+    background-color: #fff; /* or the background of the row */
+}
+
+/* Set the header's sticky columns to have the header's background */
+.task-header-row .sticky-col {
+    background-color: #007bff;
+}

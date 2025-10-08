@@ -1,0 +1,55 @@
+package com.chp.chpers.entity;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+@Table(name = "departments")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class DepartmentEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    @ManyToOne
+    @JoinColumn(name = "department_head_id")
+    private UserEntity departmentHead;
+    
+    @Column(name = "department_code")
+    private String departmentCode;
+    
+    private String name;
+    private String description;
+    
+    @Column(name = "established_date")
+    private LocalDate establishedDate;
+    
+    private LocalDateTime createdAt;
+    private String createdBy;
+    private LocalDateTime updatedAt;
+    private String updatedBy;
+    private Boolean isDeleted;
+
+    @Version
+    @Column(name = "version", nullable = false)
+    private Integer version = 1;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "history", columnDefinition = "jsonb")
+    private JsonNode history;
+    
+    @OneToMany(mappedBy = "department")
+    private Set<UserEntity> users = new HashSet<>();
+}

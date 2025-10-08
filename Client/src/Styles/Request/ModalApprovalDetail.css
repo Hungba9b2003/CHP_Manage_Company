@@ -1,0 +1,329 @@
+/* src/Styles/Request/ModalApprovalDetail.css */
+
+/* --- Modal Base Styles --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+/* Ghi đè modal-content cũ để có kích thước lớn hơn */
+  
+.modal-main-content {
+  flex-grow: 1;
+  overflow-y: auto; /* Đảm bảo có thể cuộn theo chiều dọc */
+
+  /* Dành cho trình duyệt Webkit (Chrome, Safari, Edge, Opera) */
+  &::-webkit-scrollbar {
+    height: 8px;
+    width: 8px; /* Chiều rộng của thanh cuộn */
+    background-color: #f5f5f5; /* Màu nền của rãnh thanh cuộn */
+    border-radius: 8px; /* Bo tròn góc của rãnh */
+  }
+
+  &::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.1); /* Hiệu ứng đổ bóng cho rãnh */
+    background-color: #f5f5f5;
+    border-radius: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 8px; /* Bo tròn góc của thanh kéo */
+    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.2); /* Hiệu ứng đổ bóng cho thanh kéo */
+    background-color: #888; /* Màu của thanh kéo */
+    transition: background-color 0.3s ease; /* Hiệu ứng chuyển đổi màu khi hover */
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: #555; /* Màu của thanh kéo khi di chuột qua */
+  }
+}
+
+.modal-content.modal-detail-layout {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    max-height: 90vh; /* Giới hạn chiều cao tổng thể của modal */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 25px; /* Padding tổng thể bên trong modal */
+    gap: 20px; /* Khoảng cách giữa header, body, actions */
+}
+
+
+.modal-title-text {
+    margin: 0;
+    font-size: 28px;
+    text-align: center;
+    flex-grow: 1;
+    color: #333;
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.2s ease;
+}
+
+.modal-close-btn:hover {
+    color: #dc3545;
+}
+
+/* --- Main Modal Body - Single Column Layout (Applied to both main and content modals) --- */
+.modal-body-single-column {
+    flex-grow: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 10px;
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    gap: 10px; /* Space between form groups */
+    /* No align-items: flex-start; here to allow child elements to control their own width naturally */
+}
+
+
+/* --- Old Two-Column Layout (Commented out as no longer used in this specific scenario to avoid conflicts) --- */
+/*
+.modal-body-two-columns {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.modal-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.request-general-info-column {
+    flex-basis: 48%;
+    max-width: 48%;
+}
+
+.description-notes-column {
+    flex-basis: 48%;
+    max-width: 48%;
+}
+*/
+
+/* --- Payload Box Styles (Used in ModalRequestContentDetail) --- */
+.modal-payload-box-wrapper {
+    margin-top: 20px;
+    border: 1px solid #cceeff;
+    border-radius: 8px;
+    background-color: #e0f2ff;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.1);
+    padding: 15px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.payload-box-title {
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #aaddff;
+    padding-bottom: 10px;
+    color: #0056b3;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.payload-fields-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payload-fields-container .form-group textarea {
+    width: 100%;
+}
+
+/* --- Form Field General Styles --- */
+.form-group {
+    margin-bottom: 0; /* Đặt 0 để gap kiểm soát khoảng cách */
+    width: 100%; /* Ensure form groups take full width within single column */
+}
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+.form-static {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    padding: 10px 12px;
+    border-radius: 4px;
+    color: #495057;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    word-break: break-word;
+}
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-control:focus {
+    border-color: #007bff !important;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* --- Actions Footer --- */
+.actions {
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end; /* Default for main modal actions */
+    gap: 10px;
+    bottom: 0;
+    background-color: #fff;
+    z-index: 10;
+    margin-top: auto;
+    padding-bottom: 10px;
+}
+
+/* Specific actions styling for ModalRequestContentDetail */
+.modal-content-actions {
+  justify-content: space-between; /* To push "Back" to left, others to right */
+}
+
+
+/* --- Button Styles --- */
+.btn-base {
+    color: white; /* Ensure base button text color is white */
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.btn-base:hover { transform: translateY(-1px); }
+.btn-base:active { transform: translateY(0); }
+
+.btn-approve-request { composes: btn-base; background-color: #28a745; }
+.btn-approve-request:hover { background-color: #218838; }
+.btn-approve-request:active { background-color: #1e7e34; }
+
+.btn-reject-request { composes: btn-base; background-color: #dc3545; }
+.btn-reject-request:hover { background-color: #c82333; }
+.btn-reject-request:active { background-color: #bd2130; }
+
+
+/* Nút Chỉnh sửa (Edit button) - Blue shade 1 */
+.btn-edit {
+  composes: btn-base;
+  background-color: #007bff; /* Standard Bootstrap blue */
+  color: white; /* Ensure text is white */
+}
+.btn-edit:hover {
+  background-color: #0056b3;
+}
+.btn-edit:active {
+  background-color: #004085;
+}
+
+.btn-save { composes: btn-base; background-color: #007bff; }
+.btn-save:hover { background-color: #0056b3; }
+.btn-save:active { background-color: #004085; }
+
+.btn-cancel { composes: btn-base; background-color: #6c757d; }
+.btn-cancel:hover { background-color: #5a6268; }
+.btn-cancel:active { background-color: #545b62; }
+
+
+/* Custom button colors as requested - Now using different shades of blue */
+/* Xem nội dung yêu cầu button (main modal) - Blue shade 2 (Darker blue) */
+.actions .btn-view-content { /* Added .actions for higher specificity */
+  composes: btn-base;
+  background-color: #0a4f8d; /* A distinct darker blue */
+  color: white; /* Ensure text is white */
+  margin-right: auto; /* Push to the left */
+}
+.actions .btn-view-content:hover {
+  background-color: #083c6b;
+}
+.actions .btn-view-content:active {
+  background-color: #062b49;
+}
+
+/* Quay lại button (content detail modal) - Blue shade 3 (Lighter blue/Sky blue) */
+.modal-content-actions .btn-back { /* Added .modal-content-actions for higher specificity */
+  composes: btn-base;
+  background-color: #17a2b8; /* A teal-ish blue, distinct from the other two blues */
+  color: white; /* Ensure text is white */
+  margin-right: auto; /* Push to the left */
+}
+.modal-content-actions .btn-back:hover {
+  background-color: #138496;
+}
+.modal-content-actions .btn-back:active {
+  background-color: #117a8b;
+}
+
+
+/* User Selection Button Styling */
+.btn-select-user {
+  composes: btn-base;
+  background-color: #6c757d;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 12px;
+}
+
+.btn-select-user:hover {
+  background-color: #5a6268;
+}
+
+.btn-select-user.selected-user {
+  background-color: #28a745;
+}
+.btn-select-user.selected-user:hover {
+  background-color: #218838;
+}
+
+.btn-select-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.btn-select-name {
+  font-weight: 500;
+}

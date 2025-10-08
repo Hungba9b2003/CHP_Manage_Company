@@ -1,0 +1,290 @@
+/* UserSearchModal.css */
+.user-search-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.user-search-modal-box {
+  background-color: white;
+  width: 90%;
+
+  max-width: 700px;
+  max-height: 80vh;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  position: relative;
+}
+
+.user-search-modal-box-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #999;
+  cursor: pointer;
+}
+
+.user-search-modal-box-close:hover {
+  color: #333;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.user-item:hover {
+  background-color: #f3f4f6;
+  /* Tailwind: bg-gray-100 */
+}
+
+.user-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 3rem;
+  margin-top: 0.5rem;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  z-index: 20;
+}
+
+.user-search-list-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.user-search-card {
+  flex: 0 1 calc(33.333% - 10.66px);
+  display: flex;
+  align-items: center;
+  padding: 5px 0 5px 5px;
+  border-radius: 30px;
+  color: #636364;
+  background-color: #FFF4DE;
+  transition: all 0.2s ease;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid transparent;
+  min-width: 0;
+}
+
+.user-search-card:hover {
+  background-color: #f0f0f0;
+}
+
+.user-search-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 9999px;
+  object-fit: cover;
+  margin-right: 12px;
+  border: 1px solid #ccc;
+  flex-shrink: 0;
+  cursor: zoom-in;
+  /* <-- thêm dòng này */
+}
+
+.user-search-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.user-search-name,
+.user-search-username {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-search-name {
+  font-weight: 500;
+  max-width: 100%;
+}
+
+.user-search-username {
+  font-size: 0.875rem;
+  color: #888;
+}
+
+.user-search-tooltip {
+  position: absolute;
+  top: -30px;
+  /* đặt tooltip lên trên */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+  z-index: 1000;
+}
+
+.user-search-card:hover .user-search-tooltip {
+  opacity: 1;
+}
+
+.user-search-card:hover .user-search-tooltip {
+  display: block;
+}
+
+
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+  gap: 12px;
+}
+
+.pagination-button {
+  padding: 6px 12px;
+  background-color: #f3f4f6;
+  /* Tailwind: bg-gray-100 */
+  border: 1px solid #d1d5db;
+  /* Tailwind: border-gray-300 */
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pagination-button:hover:not(:disabled) {
+  background-color: #e5e7eb;
+  /* Tailwind: bg-gray-200 */
+}
+
+.pagination-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.pagination-page {
+  font-size: 14px;
+  color: #374151;
+  /* Tailwind: text-gray-700 */
+}
+
+.pagination-button.active {
+  background-color: #3b82f6;
+  /* Tailwind: blue-500 */
+  color: white;
+  font-weight: bold;
+}
+
+/* highlight card được chọn */
+.selected-user {
+  color: #2e7d32;
+  background-color: #e6f4ea;
+  position: relative;
+  /* để chứa checkmark position absolute */
+}
+
+/* biểu tượng tích góc trên bên phải */
+.selected-checkmark {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  background-color: #499c60;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 16px;
+  line-height: 20px;
+  text-align: center;
+  pointer-events: none;
+  /* không che chắn sự kiện click */
+  user-select: none;
+  box-shadow: 0 0 4px rgba(46, 125, 50, 0.7);
+}
+
+.user-search-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  /* đẩy nút về bên phải */
+  padding-top: 12px;
+  margin-top: 16px;
+  border-top: 1px solid #e5e7eb;
+  /* Tailwind: gray-200 */
+}
+
+.user-search-modal-select-button {
+  padding: 8px 16px;
+  background-color: #3b82f6;
+  /* Tailwind: blue-500 */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.user-search-modal-select-button:hover {
+  background-color: #2563eb;
+  /* Tailwind: blue-600 */
+  transform: scale(1.02);
+}
+
+@media screen and (max-width: 768px) {
+  .user-search-modal-box {
+    padding: 10px !important;
+  }
+  .user-search-modal-box-title {
+    font-size: 18px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .user-search-list-container {
+    display: flex;
+    justify-self: center;
+    padding: 0px;
+    gap: 8px !important;
+    height: 90%;
+  }
+  .user-search-avatar {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .user-search-card {
+    padding: 4px !important
+  }
+
+  .user-search-name {
+    font-size: 12px;
+  }
+
+  .user-search-card {
+    flex: 0 1 calc(50% - 10.66px);
+    /* Hiển thị 2 cột */
+  }
+}

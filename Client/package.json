@@ -1,0 +1,90 @@
+{
+  "homepage": "https://chp-ers.id.vn",
+  "name": "mooc",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@flaticon/flaticon-uicons": "^3.3.1",
+    "@floating-ui/react": "^0.27.16",
+    "@floating-ui/react-dom": "^2.1.6",
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "@fortawesome/fontawesome-svg-core": "^6.7.2",
+    "@fortawesome/free-brands-svg-icons": "^6.7.2",
+    "@fortawesome/free-regular-svg-icons": "^6.7.2",
+    "@fortawesome/free-solid-svg-icons": "^6.7.2",
+    "@fortawesome/react-fontawesome": "^0.2.2",
+    "@hello-pangea/dnd": "^18.0.1",
+    "@react-oauth/google": "^0.12.2",
+    "@tanstack/react-table": "^8.21.3",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "axios": "^1.7.2",
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "chart.js": "^4.4.8",
+    "file-saver": "^2.0.5",
+    "font-awesome": "^4.7.0",
+    "formik": "^2.4.6",
+    "jquery": "^3.7.1",
+    "js-cookie": "^3.0.5",
+    "jwt-decode": "^4.0.0",
+    "lucide-react": "^0.477.0",
+    "moment": "^2.30.1",
+    "mongodb": "^6.9.0",
+    "mongoose": "^8.7.0",
+    "react": "^18.3.1",
+    "react-beautiful-dnd": "^13.1.1",
+    "react-bootstrap": "^2.10.5",
+    "react-chartjs-2": "^5.3.0",
+    "react-datepicker": "^8.6.0",
+    "react-dom": "^18.3.1",
+    "react-helmet": "^6.1.0",
+    "react-helmet-async": "^2.0.5",
+    "react-icons": "^5.5.0",
+    "react-quill": "^2.0.0",
+    "react-resizable": "^3.0.5",
+    "react-router-dom": "^6.26.2",
+    "react-scripts": "5.0.1",
+    "react-select": "^5.10.1",
+    "react-table": "^7.8.0",
+    "react-toastify": "^11.0.5",
+    "recharts": "^2.15.4",
+    "styled-components": "^6.1.15",
+    "sweetalert2": "^11.17.2",
+    "up": "^1.0.2",
+    "web-vitals": "^2.1.4",
+    "xlsx": "^0.18.5",
+    "yup": "^1.4.0"
+  },
+  "scripts": {
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "gh-pages": "^6.3.0"
+  }
+}
